@@ -30,7 +30,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["app", "dmg"],
+    "targets": "all",
     "category": "Utility",
     "shortDescription": "Find what takes up space on your Mac",
     "longDescription": "Nebyte scans storage volumes, shows what takes up space in interactive charts, and helps you reclaim it safely by moving items to the Trash.",

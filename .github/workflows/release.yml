@@ -1,0 +1,104 @@
+name: Release
+
+# Build the desktop bundles on native runners and attach them to a GitHub
+# Release. Push a tag (v0.1.0) or run the workflow manually.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (for example v0.1.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Universal DMG: one file for Intel and Apple Silicon. Needs both
+          # Rust targets; the runner is arm64 and cross-compiles x86_64.
+          - name: macOS (universal)
+            platform: macos-14
+            args: --target universal-apple-darwin
+            bundles: app,dmg
+          # glibc 2.35 baseline: the AppImage is self-contained, the .deb and
+          # .rpm install on anything newer than Ubuntu 22.04.
+          - name: Linux
+            platform: ubuntu-22.04
+            args: ""
+            bundles: deb,rpm,appimage
+          - name: Windows
+            platform: windows-latest
+            args: ""
+            bundles: nsis,msi
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-14' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+
+      - name: Linux system dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev \
+            patchelf libgtk-3-dev libayatana-appindicator3-dev rpm
+
+      - name: Install frontend dependencies
+        working-directory: apps/desktop
+        run: npm ci
+
+      - name: Build and attach to the release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          # macOS signing + notarization. Without these the .dmg builds but
+          # Gatekeeper asks the user to right-click ▸ Open.
+          # APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          # APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          # APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          # APPLE_ID: ${{ secrets.APPLE_ID }}
+          # APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          # APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+          # Windows Authenticode (Azure Trusted Signing or an exported p12).
+          # Without it SmartScreen shows "unknown publisher".
+          # WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          # WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+
+          # Tauri updater signatures (npm run tauri signer generate).
+          # TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          # TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: apps/desktop
+          tagName: ${{ inputs.tag || github.ref_name }}
+          releaseName: "Nebyte ${{ inputs.tag || github.ref_name }}"
+          releaseBody: |
+            Desktop builds for macOS (universal), Windows and Linux.
+
+            The macOS app is unsigned until the signing secrets are configured;
+            right-click ▸ Open the first time.
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }} --bundles ${{ matrix.bundles }}

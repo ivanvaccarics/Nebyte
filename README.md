@@ -34,6 +34,18 @@ Builds are unsigned until the Apple and Windows signing secrets are configured,
 so macOS asks for a right-click ▸ Open the first time and Windows shows the
 SmartScreen prompt.
 
+## Release
+
+`scripts/release.sh` cuts a release end to end: it bumps the version everywhere
+(`Cargo.toml`, `tauri.conf.json`, `package.json`, `package-lock.json`), runs the
+CI checks, commits, tags and pushes. The tag starts the multi-platform build.
+
+```bash
+./scripts/release.sh patch            # 0.1.0 -> 0.1.1
+./scripts/release.sh 0.4.0 --dry-run  # show the plan, change nothing
+./scripts/release.sh minor --no-push  # commit and tag locally only
+```
+
 ## Status
 
 | Milestone | State |

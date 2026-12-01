@@ -93,9 +93,6 @@ export function ChartTreemap({
       .round(true)(rootNode);
 
     const rects: RectInfo[] = [];
-    const background = `rgb(${getComputedStyle(document.documentElement)
-      .getPropertyValue("--surface-lowest")
-      .trim()})`;
 
     const collect = (node: HierarchyRectangularNode<ChartNode>) => {
       if (node.depth >= 1 && node.depth <= 2) {
@@ -115,74 +112,81 @@ export function ChartTreemap({
     };
     collect(layout);
 
+    const gap = 2.5;
     for (const rect of rects) {
-      if (rect.width <= 0.5 || rect.height <= 0.5) continue;
+      if (rect.width <= 1.5 || rect.height <= 1.5) continue;
       const isLeaf = rect.node.children.length === 0;
-      context.fillStyle = hexWithAlpha(
-        rect.color,
-        rect.depth === 1 ? 0.92 : isLeaf ? 0.72 : 0.5,
-      );
-      context.fillRect(rect.x, rect.y, rect.width, rect.height);
-      if (rect.depth === 1) {
-        context.strokeStyle = background || "#ffffff";
-        context.lineWidth = 2;
-        context.strokeRect(
-          rect.x + 1,
-          rect.y + 1,
-          rect.width - 2,
-          rect.height - 2,
-        );
+      const x = rect.x + gap / 2;
+      const y = rect.y + gap / 2;
+      const width = Math.max(1, rect.width - gap);
+      const height = Math.max(1, rect.height - gap);
+      const radius = Math.min(rect.depth === 1 ? 7 : 4, width / 2, height / 2);
+      const alpha =
+        rect.depth === 1 ? (isLeaf ? 0.9 : 0.2) : isLeaf ? 0.9 : 0.5;
+      context.fillStyle = hexWithAlpha(rect.color, alpha);
+      context.beginPath();
+      if (typeof context.roundRect === "function") {
+        context.roundRect(x, y, width, height, radius);
+      } else {
+        context.rect(x, y, width, height);
       }
+      context.fill();
+
       if (
         hover &&
         hover.node.path === rect.node.path &&
         hover.node.allocated === rect.node.allocated
       ) {
         context.strokeStyle = hexWithAlpha(rect.color, 1);
-        context.lineWidth = 3;
-        context.strokeRect(
-          rect.x + 1.5,
-          rect.y + 1.5,
-          rect.width - 3,
-          rect.height - 3,
-        );
+        context.lineWidth = 2.5;
+        context.stroke();
       }
     }
 
     // Labels are painted after the fills so a parent header is never covered
-    // by its children.
+    // by its children, and they are skipped when the tile is too small.
     for (const rect of rects) {
-      if (rect.width <= 48 || rect.height <= 14) continue;
-      const ink = readableInk(rect.color);
+      const isLeaf = rect.node.children.length === 0;
+      const isBranch = rect.depth === 1 && !isLeaf;
+      if (rect.width <= 46 || rect.height <= 16) continue;
+      const ink = isBranch
+        ? theme === "dark"
+          ? lighten(rect.color, 0.45)
+          : rect.color
+        : readableInk(rect.color);
       context.fillStyle = ink;
       context.textAlign = "left";
       context.textBaseline = "top";
       context.font =
         rect.depth === 1
-          ? '600 11px "Instrument Sans", sans-serif'
+          ? '600 11.5px "Instrument Sans", sans-serif'
           : '500 10px "Instrument Sans", sans-serif';
-      const label = rect.node.synthetic
+      const raw = rect.node.synthetic
         ? t("map.otherItems", { count: rect.node.omittedItems })
-        : rect.node.name.length > (rect.depth === 1 ? 26 : 18)
-          ? `${rect.node.name.slice(0, rect.depth === 1 ? 25 : 17)}…`
-          : rect.node.name;
-      context.fillText(label, rect.x + 7, rect.y + 5, rect.width - 90);
+        : rect.node.name;
+      const maxWidth = rect.width - 20;
+      const perChar = rect.depth === 1 ? 6.4 : 5.6;
+      const maxChars = Math.max(4, Math.floor(maxWidth / perChar));
+      if (maxChars < 6) continue;
+      const label =
+        raw.length > maxChars ? `${raw.slice(0, maxChars - 1)}…` : raw;
+      context.fillText(label, rect.x + 10, rect.y + 8);
+
       if (rect.depth === 1) {
+        const bytes = format.bytes(rect.node.allocated);
         context.textAlign = "right";
         context.font = '400 10px "Source Code Pro", monospace';
-        context.fillText(
-          format.bytes(rect.node.allocated),
-          rect.x + rect.width - 7,
-          rect.y + 5,
-        );
+        if (context.measureText(bytes).width < maxWidth - 20) {
+          context.fillText(bytes, rect.x + rect.width - 10, rect.y + 8);
+        }
         context.textAlign = "left";
-      } else if (rect.height > 44) {
+      } else if (rect.height > 46 && rect.width > 90) {
         context.font = '400 10px "Source Code Pro", monospace';
         context.fillText(
           format.bytes(rect.node.allocated),
-          rect.x + 7,
-          rect.y + 20,
-          rect.width - 14,
+          rect.x + 10,
+          rect.y + 24,
+          maxWidth,
         );
       }
     }
@@ -293,4 +297,17 @@ export function ChartTreemap({
       ) : null}
     </div>
   );
+}
+
+/** Blend a hex colour towards white, for labels over dark tinted containers. */
+function lighten(hex: string, amount: number): string {
+  const value = Number.parseInt(hex.replace("#", ""), 16);
+  const channels = [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+  return `#${channels
+    .map((channel) =>
+      Math.round(channel + (255 - channel) * amount)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")}`;
 }

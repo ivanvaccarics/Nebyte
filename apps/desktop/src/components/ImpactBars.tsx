@@ -31,22 +31,34 @@ export function ImpactBars({
   );
   const share = denominator > 0 ? (sum / denominator) * 100 : 0;
   const max = Math.max(...items.map((item) => item.allocated), 1);
+  // When every row shares a category the colours collapse into one flat hue;
+  // a rank ramp keeps the bars readable without inventing categories.
+  const sameCategory = new Set(items.map((item) => item.category)).size === 1;
 
   return (
     <article className="card p-6 flex flex-col gap-5">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span className="font-label text-[9.5px] font-bold uppercase tracking-[0.14em] text-on-surface-variant/70">
-            {t("largest.impactTitle", { count: items.length })}
-          </span>
-          <h2 className="section-title mt-1">
+          <h2 className="section-title">
             {t("largest.impactTitle", { count: items.length })}
           </h2>
-          <p className="meta-text">
+          <p className="meta-text flex flex-wrap items-center gap-2">
             {t("largest.impactDesc", {
               percent: format.percent(share, 1),
               name: contextName,
             })}
+            {sameCategory ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full"
+                  style={{
+                    background: `var(--${CATEGORY_TOKEN[items[0].category]})`,
+                  }}
+                />
+                {t(`category.${items[0].category}`)}
+              </span>
+            ) : null}
           </p>
         </div>
         <span className="font-mono text-[15px] font-semibold text-secondary tabular-nums">
@@ -55,7 +67,7 @@ export function ImpactBars({
       </header>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 items-end">
-        {items.map((item) => {
+        {items.map((item, index) => {
           const height = Math.max(6, (item.allocated / max) * 100);
           const isSelected = selected.has(item.id);
           const color = `var(--${CATEGORY_TOKEN[item.category]})`;
@@ -80,10 +92,14 @@ export function ImpactBars({
               <span className="font-mono text-[10px] font-semibold text-on-surface-variant tabular-nums truncate">
                 {format.bytes(item.allocated)}
               </span>
-              <div className="flex h-[104px] w-full items-end">
+              <div className="flex h-[104px] w-full items-end overflow-hidden rounded-lg bg-surface-container/50">
                 <div
-                  className="relative w-full overflow-hidden rounded-t-lg"
-                  style={{ height: `${height}%`, backgroundColor: color }}
+                  className="relative w-full overflow-hidden rounded-md"
+                  style={{
+                    height: `${height}%`,
+                    backgroundColor: color,
+                    opacity: sameCategory ? Math.max(0.4, 1 - index * 0.14) : 1,
+                  }}
                 >
                   <span
                     aria-hidden="true"

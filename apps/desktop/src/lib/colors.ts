@@ -3,29 +3,29 @@ import type { Theme } from "../store/app";
 /// One stable mapping from top-level branch to colour (MAP-09). The legend
 /// always states that colour means branch, never category.
 const LIGHT = [
-  "#0d7377",
-  "#d0603f",
-  "#5b6b9a",
-  "#8a6d3b",
-  "#6a5aa8",
-  "#4e7a5e",
-  "#a05a7a",
-  "#3d8b8f",
-  "#8a5a44",
-  "#6e7979",
+  "#0f766e",
+  "#e11d48",
+  "#4f46e5",
+  "#d97706",
+  "#7c3aed",
+  "#059669",
+  "#db2777",
+  "#64748b",
+  "#0ea5e9",
+  "#94a3b8",
 ];
 
 const DARK = [
-  "#38b2b7",
-  "#f08c74",
-  "#8da0d8",
-  "#d7ab79",
-  "#a294e0",
-  "#7fc59a",
-  "#e39ab8",
-  "#65b8bc",
-  "#c99a84",
-  "#a9b2b2",
+  "#2dd4bf",
+  "#fb7185",
+  "#8b9cf7",
+  "#f5b451",
+  "#a78bfa",
+  "#6ee7b7",
+  "#f9a8d4",
+  "#94a3b8",
+  "#38bdf8",
+  "#cbd5e1",
 ];
 
 export function branchPalette(theme: Theme): string[] {

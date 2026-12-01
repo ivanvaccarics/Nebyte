@@ -110,9 +110,11 @@ export function CleanupView() {
 
   return (
     <main className="flex-1 overflow-y-auto">
-      <div className="max-w-6xl mx-auto p-page-margin flex flex-col gap-gutter-lg">
+      <div className="max-w-7xl mx-auto p-page-margin flex flex-col gap-gutter-lg">
         <header className="flex flex-wrap items-start justify-between gap-gutter-md">
-          <p className="meta-text">{t("cleanup.subtitle")}</p>
+          <p className="font-label text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface-variant/70">
+            {t("cleanup.subtitle")}
+          </p>
           <div className="flex items-center gap-gutter-sm">
             <button
               type="button"
@@ -211,7 +213,7 @@ export function CleanupView() {
               return (
                 <article
                   key={group.rule.id}
-                  className="card card-pad flex flex-col gap-gutter-md"
+                  className="card p-6 flex flex-col gap-4"
                 >
                   <header className="flex flex-wrap items-start justify-between gap-gutter-md">
                     <div className="flex items-start gap-gutter-md min-w-0">
@@ -223,15 +225,15 @@ export function CleanupView() {
                         }
                         onChange={() => toggleGroup(group)}
                         aria-label={`${t("cleanup.selectGroup")} ${t(`cleanupRule.${ruleKey}.name`)}`}
-                        className="mt-1 w-4 h-4 rounded-sm accent-primary"
+                        className="mt-1 h-4 w-4 rounded-[5px] accent-primary"
                       />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-gutter-sm">
-                          <h3 className="font-headline text-title-md text-on-surface">
+                          <h3 className="font-headline text-[15px] font-semibold text-on-surface">
                             {t(`cleanupRule.${ruleKey}.name`)}
                           </h3>
                           <span
-                            className={`px-gutter-sm py-0.5 rounded-full border font-label text-label-sm ${
+                            className={`px-2 py-0.5 rounded-full border font-label text-[9px] font-bold uppercase tracking-[0.1em] ${
                               RISK_STYLE[group.rule.risk]
                             }`}
                           >
@@ -250,7 +252,7 @@ export function CleanupView() {
                       </div>
                     </div>
                     <div className="flex items-center gap-gutter-sm">
-                      <span className="font-mono text-title-md text-secondary tabular-nums">
+                      <span className="font-mono text-[14px] font-semibold text-secondary tabular-nums">
                         {format.bytes(group.bytes)}
                       </span>
                       <button
@@ -301,12 +303,12 @@ export function CleanupView() {
                   ) : null}
 
                   {isExpanded ? (
-                    <div className="rounded-md border border-outline-variant overflow-hidden">
+                    <div className="rounded-xl border border-outline-variant bg-surface-low/40 overflow-hidden">
                       <ul className="divide-y divide-outline-variant/60 max-h-64 overflow-auto">
                         {group.candidates.map((row) => (
                           <li
                             key={row.id}
-                            className="flex items-center gap-gutter-md px-gutter-md py-gutter-sm"
+                            className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-surface-low"
                           >
                             <input
                               type="checkbox"
@@ -357,9 +359,12 @@ export function CleanupView() {
           </div>
         )}
 
-        <div className="sticky bottom-0 -mx-page-margin mt-gutter-sm border-t border-outline-variant bg-surface-lowest/95 backdrop-blur px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-          <div>
-            <p className="font-label text-label-md text-on-surface">
+        <div className="sticky bottom-3 z-20 mx-auto flex w-fit max-w-full flex-wrap items-center gap-4 rounded-2xl border border-outline-variant bg-surface-lowest px-4 py-3 shadow-xl">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 font-mono text-[12px] font-bold text-primary tabular-nums">
+            {selectedItems.length}
+          </span>
+          <div className="flex flex-col gap-0.5">
+            <p className="font-label text-[11.5px] font-semibold text-on-surface">
               {selectedItems.length > 0
                 ? t("cleanup.summary", {
                     count: selectedItems.length,
@@ -367,19 +372,19 @@ export function CleanupView() {
                   })
                 : t("cleanup.selectedEmpty")}
             </p>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-[10px] text-on-surface-variant">
               {t("cleanup.deleteNote")}
             </p>
           </div>
           <button
             type="button"
-            className="btn-danger"
+            className="btn-danger !h-9"
             disabled={selectedItems.length === 0}
             onClick={() =>
               void flow.request(selectedItems.map((row) => row.id))
             }
           >
-            <Icon name="delete" className="text-title-md" />
+            <Icon name="delete" className="text-[16px]" />
             {t("cleanup.moveToTrash")}
           </button>
         </div>

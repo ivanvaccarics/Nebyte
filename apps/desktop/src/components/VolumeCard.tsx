@@ -77,81 +77,80 @@ export function VolumeCard({
           onClick();
         }
       }}
-      className={`h-full bg-surface-lowest border rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change focus-visible:outline-none ${
+      className={`relative h-full rounded-xl border px-4 py-3 flex flex-col gap-2 cursor-pointer transition-colors duration-state-change focus-visible:outline-none ${
         active
-          ? "border-primary ring-1 ring-primary"
-          : "border-outline-variant hover:border-primary"
+          ? "border-primary bg-primary/[0.045]"
+          : "border-outline-variant bg-surface-lowest hover:bg-surface-low"
       }`}
     >
-      <header className="flex items-start justify-between gap-gutter-sm">
-        <div className="flex items-center gap-gutter-sm min-w-0">
-          <span
-            className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 ${
-              active
-                ? "bg-surface-variant text-primary"
-                : "bg-surface-low text-on-surface-variant"
-            }`}
-          >
-            <Icon name={icon} className="text-title-md" />
+      {active ? (
+        <span
+          aria-hidden="true"
+          className="absolute left-0 top-3 bottom-3 w-[3px] rounded-full bg-primary"
+        />
+      ) : null}
+      <header className="flex items-center gap-2 min-w-0">
+        <Icon
+          name={icon}
+          className={`text-[18px] shrink-0 ${
+            active ? "text-primary" : "text-on-surface-variant"
+          }`}
+        />
+        <h2 className="font-body text-[13px] font-semibold text-on-surface truncate">
+          {volume.name}
+        </h2>
+        {scanning ? (
+          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-primary">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+            {t("topbar.scanning")}
           </span>
-          <div className="min-w-0">
-            <h2 className="font-headline text-title-md text-on-surface truncate">
-              {volume.name}
-            </h2>
-            <p className="font-body text-body-sm text-on-surface-variant truncate">
-              {volume.fileSystem.toUpperCase()} · {t(`volume.${volume.kind}`)}
-              {volume.isReadOnly ? ` · ${t("volume.readOnly")}` : ""}
-            </p>
-          </div>
-        </div>
+        ) : null}
         {active ? (
-          <span className="px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">
+          <span className="ml-auto px-2 py-0.5 rounded-full bg-primary text-on-primary text-[9px] font-bold uppercase tracking-[0.08em] shrink-0">
             {t("overview.active")}
           </span>
         ) : (
-          <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">
+          <span className="ml-auto font-mono text-[10px] text-on-surface-variant tabular-nums shrink-0">
             {format.percent(percentUsed, 0)}
           </span>
         )}
       </header>
 
-      <div className="flex flex-col gap-gutter-sm">
-        <div className="flex items-baseline justify-between gap-gutter-md">
-          <span className="font-mono text-title-lg text-on-surface tabular-nums">
-            {format.bytes(volume.usedBytes)}
-          </span>
-          <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums text-right">
-            {t("overview.capacityLine", {
-              total: format.bytes(volume.totalBytes),
-              percent: format.percent(percentUsed, 1),
-            })}
-          </span>
-        </div>
-        <UsageBar
-          segments={segments}
-          capacity={volume.totalBytes}
-          ariaLabel={t("overview.usedOf", {
-            used: format.bytes(volume.usedBytes),
+      <div className="flex items-baseline justify-between gap-2 font-mono text-[10.5px] text-on-surface-variant tabular-nums">
+        <span className="text-on-surface">
+          {format.bytes(volume.usedBytes)}
+        </span>
+        <span className="truncate">
+          {t("overview.capacityLine", {
             total: format.bytes(volume.totalBytes),
             percent: format.percent(percentUsed, 1),
           })}
-        />
-        <div className="flex items-center justify-between gap-gutter-sm">
-          <p className="font-body text-body-sm text-primary">
-            {t("overview.available", {
-              size: format.bytes(volume.availableBytes),
-            })}
-          </p>
-          <p className="font-body text-body-sm text-on-surface-variant">
-            {scanning
-              ? t("topbar.scanning")
-              : overview
-                ? t("overview.reclaimable", {
-                    size: format.bytes(overview.cleanup.safeBytes),
-                  })
-                : t("overview.notScanned")}
-          </p>
-        </div>
+        </span>
+      </div>
+
+      <UsageBar
+        segments={segments}
+        capacity={volume.totalBytes}
+        ariaLabel={t("overview.usedOf", {
+          used: format.bytes(volume.usedBytes),
+          total: format.bytes(volume.totalBytes),
+          percent: format.percent(percentUsed, 1),
+        })}
+      />
+
+      <div className="flex items-center justify-between gap-2 text-[10px]">
+        <span className="text-primary truncate">
+          {t("overview.available", {
+            size: format.bytes(volume.availableBytes),
+          })}
+        </span>
+        <span className="text-on-surface-variant truncate">
+          {overview
+            ? t("overview.reclaimable", {
+                size: format.bytes(overview.cleanup.safeBytes),
+              })
+            : t("overview.notScanned")}
+        </span>
       </div>
     </article>
   );

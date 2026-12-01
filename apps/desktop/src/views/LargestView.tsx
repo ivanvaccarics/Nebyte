@@ -347,7 +347,7 @@ export function LargestView() {
               <div
                 role="tablist"
                 aria-label={t("largest.title")}
-                className="inline-flex items-center p-gutter-xs rounded-md bg-surface-container border border-outline-variant gap-gutter-xs"
+                className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-low border border-outline-variant"
               >
                 {(["files", "folders"] as const).map((option) => (
                   <button
@@ -356,7 +356,7 @@ export function LargestView() {
                     role="tab"
                     aria-selected={mode === option}
                     onClick={() => setLargest({ largestMode: option })}
-                    className={`px-gutter-md py-gutter-xs rounded-sm font-label text-label-md transition-colors duration-state-change ${
+                    className={`px-3 py-1 rounded-lg font-label text-[10.5px] font-semibold transition-colors duration-state-change ${
                       mode === option
                         ? "bg-surface-lowest text-primary shadow-sm"
                         : "text-on-surface-variant hover:text-on-surface"
@@ -497,9 +497,12 @@ export function LargestView() {
             ) : null}
 
             {selectedItems.length > 0 ? (
-              <div className="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-low px-gutter-md py-gutter-sm">
+              <div className="sticky bottom-3 z-20 mx-auto flex w-fit max-w-full flex-wrap items-center gap-4 rounded-2xl border border-primary/30 bg-surface-lowest px-4 py-2.5 shadow-xl">
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-primary font-mono text-[11px] font-bold text-on-primary tabular-nums">
+                  {selectedItems.length}
+                </span>
                 <div className="flex flex-col gap-0.5">
-                  <p className="font-label text-label-md text-on-surface">
+                  <p className="font-label text-[11.5px] font-semibold text-on-surface">
                     {t("largest.selectedCount", {
                       count: selectedItems.length,
                     })}
@@ -509,8 +512,8 @@ export function LargestView() {
                     </span>
                   </p>
                   {hidden.length > 0 ? (
-                    <div className="flex items-center gap-gutter-sm">
-                      <p className="font-body text-body-sm text-warning">
+                    <div className="flex items-center gap-2">
+                      <p className="font-body text-[10px] text-warning">
                         {t("largest.hiddenSelected", {
                           count: hidden.length,
                           size: format.bytes(hiddenBytes),
@@ -518,7 +521,7 @@ export function LargestView() {
                       </p>
                       <button
                         type="button"
-                        className="font-body text-body-sm text-primary hover:underline"
+                        className="font-body text-[10px] text-primary hover:underline"
                         onClick={() =>
                           setSelected((current) => {
                             const next = new Map(current);
@@ -532,25 +535,23 @@ export function LargestView() {
                     </div>
                   ) : null}
                 </div>
-                <div className="flex items-center gap-gutter-sm">
-                  <button
-                    type="button"
-                    className="btn-ghost !py-gutter-xs"
-                    onClick={() => setSelected(new Map())}
-                  >
-                    {t("largest.clearSelection")}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-danger !py-gutter-xs"
-                    onClick={() =>
-                      void flow.request(selectedItems.map((item) => item.id))
-                    }
-                  >
-                    <Icon name="delete" className="text-title-md" />
-                    {t("largest.moveToTrash")}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="btn-ghost !h-8 !px-2 text-[11px]"
+                  onClick={() => setSelected(new Map())}
+                >
+                  {t("largest.clearSelection")}
+                </button>
+                <button
+                  type="button"
+                  className="btn-danger !h-8 !px-3 text-[11px]"
+                  onClick={() =>
+                    void flow.request(selectedItems.map((item) => item.id))
+                  }
+                >
+                  <Icon name="delete" className="text-[15px]" />
+                  {t("largest.moveToTrash")}
+                </button>
               </div>
             ) : null}
 

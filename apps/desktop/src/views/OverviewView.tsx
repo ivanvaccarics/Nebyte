@@ -10,10 +10,8 @@ import { useFormat } from "../lib/useFormat";
 import { useAppStore } from "../store/app";
 import { Banner } from "../components/Banner";
 import { CategoryStrip } from "../components/CategoryStrip";
-import {
-  CategoryTreemap,
-  type CategoryTreemapEntry,
-} from "../components/CategoryTreemap";
+import { CategoryBar, type CategoryBarEntry } from "../components/CategoryBar";
+import { OverviewHero } from "../components/OverviewHero";
 import { Icon } from "../components/Icon";
 import { StateView } from "../components/StateView";
 import { VolumeCard } from "../components/VolumeCard";
@@ -104,37 +102,38 @@ export function OverviewView() {
     <main className="flex-1 overflow-y-auto">
       <div className="max-w-7xl mx-auto p-page-margin flex flex-col gap-gutter-xl">
         {firstRun ? (
-          <section className="relative overflow-hidden rounded-xl border border-outline-variant bg-primary text-on-primary p-gutter-xl lg:p-section">
-            <div className="relative flex flex-col gap-gutter-lg max-w-3xl">
-              <span className="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full border border-on-primary/30 font-label text-label-md">
-                <Icon name="shield_lock" className="text-body-md" />
+          <section className="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+            <div className="xl:col-span-8 card p-8 flex flex-col gap-6">
+              <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-primary/25 bg-primary/[0.08] px-3 py-1 font-label text-[9.5px] font-bold uppercase tracking-[0.12em] text-primary">
+                <Icon name="shield_lock" className="text-[13px]" />
                 {t("onboarding.badge")}
               </span>
-              <h2 className="font-display text-display-lg leading-tight">
+              <h2 className="max-w-2xl font-headline text-[34px] font-bold leading-[1.05] tracking-tight text-on-surface">
                 {t("onboarding.title")}
               </h2>
-              <p className="font-body text-body-lg text-on-primary/90">
+              <p className="max-w-2xl font-body text-[13px] leading-relaxed text-on-surface-variant">
                 {t("onboarding.description")}
               </p>
-              <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  className="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-surface-lowest text-primary font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change"
+                  className="btn-primary h-11 px-5"
                   onClick={scanBoot}
                 >
-                  <Icon name="radar" className="text-title-md" />
+                  <Icon name="radar" className="text-[17px]" />
                   {t("onboarding.start")}
                 </button>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md border border-on-primary/40 text-on-primary font-label text-label-lg hover:bg-on-primary/10 transition-colors duration-state-change"
+                  className="btn-secondary h-11 px-5"
                   onClick={chooseFolder}
                 >
-                  <Icon name="folder_open" className="text-title-md" />
+                  <Icon name="folder_open" className="text-[17px]" />
                   {t("onboarding.choose")}
                 </button>
               </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg pt-gutter-lg">
+
+              <ul className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
                 {[
                   {
                     icon: "radar",
@@ -151,20 +150,43 @@ export function OverviewView() {
                     title: "onboarding.step3",
                     desc: "onboarding.step3Desc",
                   },
-                ].map((step) => (
-                  <li key={step.icon} className="flex flex-col gap-gutter-xs">
-                    <Icon
-                      name={step.icon}
-                      className="text-title-lg text-on-primary/80"
-                    />
-                    <p className="font-label text-label-lg">{t(step.title)}</p>
-                    <p className="font-body text-body-sm text-on-primary/80">
+                ].map((step, index) => (
+                  <li
+                    key={step.icon}
+                    className="flex flex-col gap-2 rounded-xl border border-outline-variant bg-surface-low/60 p-4"
+                  >
+                    <span className="grid h-7 w-7 place-items-center rounded-full border border-primary/25 bg-primary/[0.08] font-mono text-[10px] font-bold text-primary">
+                      {index + 1}
+                    </span>
+                    <p className="font-label text-[12px] font-semibold text-on-surface">
+                      {t(step.title)}
+                    </p>
+                    <p className="font-body text-[11px] leading-relaxed text-on-surface-variant">
                       {t(step.desc)}
                     </p>
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-gutter-md pt-gutter-sm">
+            </div>
+
+            <div className="xl:col-span-4 flex flex-col gap-gutter-lg">
+              <button
+                type="button"
+                onClick={chooseFolder}
+                className="card flex flex-col items-center justify-center gap-3 border-dashed p-8 text-center transition-colors hover:border-primary/50 hover:bg-surface-low"
+              >
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-primary/[0.08] text-primary">
+                  <Icon name="arrow_downward" className="text-[24px]" />
+                </span>
+                <span className="font-label text-[13px] font-semibold text-on-surface">
+                  {t("onboarding.choose")}
+                </span>
+              </button>
+
+              <div className="card p-6 flex flex-col gap-3">
+                <p className="font-label text-[9.5px] font-bold uppercase tracking-[0.14em] text-on-surface-variant/70">
+                  {t("onboarding.badge")}
+                </p>
                 {[
                   "onboarding.offline",
                   "onboarding.noTelemetry",
@@ -173,9 +195,12 @@ export function OverviewView() {
                 ].map((key) => (
                   <span
                     key={key}
-                    className="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-primary/80"
+                    className="inline-flex items-center gap-2 font-body text-[11px] text-on-surface-variant"
                   >
-                    <Icon name="check_circle" className="text-body-md" />
+                    <Icon
+                      name="check_circle"
+                      className="text-[14px] text-primary"
+                    />
                     {t(key)}
                   </span>
                 ))}
@@ -349,150 +374,175 @@ export function OverviewView() {
               </div>
             ) : (
               <section className="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
-                <article className="xl:col-span-7 card card-pad flex flex-col gap-gutter-lg">
-                  <header className="flex flex-wrap items-start justify-between gap-gutter-md">
-                    <div className="min-w-0">
-                      <h2 className="section-title">
-                        {t("overview.treemapTitle")}
-                      </h2>
-                      <p className="meta-text">
-                        {currentOverview.scope === "volume"
-                          ? t("overview.treemapSubtitle", {
-                              name:
-                                currentOverview.volume?.name ??
-                                currentOverview.rootName,
-                              used: format.bytes(
-                                currentOverview.scannedAllocated,
-                              ),
-                              total: format.bytes(
-                                currentOverview.volume?.totalBytes ?? 0,
-                              ),
-                              files: format.count(currentOverview.files),
-                            })
-                          : t("overview.treemapOfFolder", {
-                              name: currentOverview.rootName,
-                              used: format.bytes(
-                                currentOverview.scannedAllocated,
-                              ),
-                            })}
-                      </p>
-                    </div>
-                    {currentOverview.cleanup.safeBytes > 0 ? (
-                      <span className="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
-                        {t("overview.reclaimable", {
-                          size: format.bytes(currentOverview.cleanup.safeBytes),
-                        })}
-                      </span>
-                    ) : null}
-                  </header>
-
-                  <CategoryTreemap
+                <div className="xl:col-span-8 flex flex-col gap-gutter-lg">
+                  <OverviewHero
+                    overview={currentOverview}
+                    volume={selectedVolume ?? null}
                     entries={categoryEntries}
-                    ariaLabel={t("overview.treemapTitle")}
-                    onSelect={(entry) => {
-                      if (entry.key !== "unscanned")
-                        openCategory(entry.key as Category);
+                    onSelectCategory={(key) => {
+                      if (key !== "unscanned") openCategory(key as Category);
                     }}
                   />
 
-                  {currentOverview.gapBytes < 0 ? (
-                    <p className="font-body text-body-sm text-on-surface-variant">
-                      {t("overview.scannedExceeds")}
-                    </p>
-                  ) : null}
-
-                  <div className="pt-gutter-sm border-t border-outline-variant">
-                    <CategoryStrip
-                      categories={currentOverview.categories}
-                      onSelect={(category) => openCategory(category)}
-                    />
-                  </div>
-
-                  <footer className="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm pt-gutter-sm border-t border-outline-variant">
-                    <span className="font-mono text-mono-sm text-on-surface-variant">
-                      {t("common.files", { count: currentOverview.files })}
-                    </span>
-                    <span className="font-mono text-mono-sm text-on-surface-variant">
-                      {t("common.folders", {
-                        count: currentOverview.directories,
-                      })}
-                    </span>
-                    {currentOverview.hardLinkSaved > 0 ? (
-                      <span className="font-mono text-mono-sm text-on-surface-variant">
-                        {t("overview.statsHardLinks")}:{" "}
-                        {format.bytes(currentOverview.hardLinkSaved)}
-                      </span>
-                    ) : null}
-                    {currentOverview.errorCount > 0 ? (
-                      <button
-                        type="button"
-                        className="font-body text-body-sm text-warning hover:underline"
-                        onClick={() => setShowErrors((value) => !value)}
-                      >
-                        {t("overview.errorDetails", {
-                          entries: format.count(currentOverview.errorCount),
-                        })}
-                      </button>
-                    ) : null}
-                    {currentOverview.gapBytes > 0 ? (
-                      <span className="font-mono text-mono-sm text-on-surface-variant">
-                        {t("category.unscanned")}:{" "}
-                        {format.bytes(currentOverview.gapBytes)}
-                      </span>
-                    ) : null}
-                  </footer>
-
-                  {showErrors && currentOverview.errorSamples.length > 0 ? (
-                    <div className="rounded-md border border-outline-variant bg-surface-low p-gutter-md max-h-48 overflow-auto">
-                      <ul className="flex flex-col gap-0.5">
-                        {currentOverview.errorSamples.map((error) => (
-                          <li
-                            key={`${error.path}-${error.kind}`}
-                            className="font-mono text-mono-sm text-on-surface-variant truncate"
-                          >
-                            {error.path} · {t(`scanError.${error.kind}`)}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
-                </article>
-
-                <div className="xl:col-span-5 flex flex-col gap-gutter-lg">
-                  <article className="card card-pad flex flex-col gap-gutter-md">
-                    <header className="flex items-start justify-between gap-gutter-md">
-                      <div>
+                  <article className="card p-7 flex flex-col gap-5">
+                    <header className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0">
                         <h2 className="section-title">
-                          {t("overview.cleanupTitle")}
+                          {t("overview.categoryStripTitle")}
                         </h2>
-                        <p className="meta-text">{t("overview.cleanupDesc")}</p>
+                        <p className="meta-text">
+                          {currentOverview.scope === "volume"
+                            ? t("overview.treemapSubtitle", {
+                                name:
+                                  currentOverview.volume?.name ??
+                                  currentOverview.rootName,
+                                used: format.bytes(
+                                  currentOverview.scannedAllocated,
+                                ),
+                                total: format.bytes(
+                                  currentOverview.volume?.totalBytes ?? 0,
+                                ),
+                                files: format.count(currentOverview.files),
+                              })
+                            : t("overview.treemapOfFolder", {
+                                name: currentOverview.rootName,
+                                used: format.bytes(
+                                  currentOverview.scannedAllocated,
+                                ),
+                              })}
+                        </p>
                       </div>
-                      <span className="font-mono text-title-md text-secondary tabular-nums shrink-0">
+                      {currentOverview.cleanup.safeBytes > 0 ? (
+                        <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/[0.08] px-3 py-1 font-label text-[10.5px] font-semibold text-primary">
+                          {t("overview.reclaimable", {
+                            size: format.bytes(
+                              currentOverview.cleanup.safeBytes,
+                            ),
+                          })}
+                        </span>
+                      ) : null}
+                    </header>
+
+                    <CategoryBar
+                      entries={categoryEntries}
+                      ariaLabel={t("overview.categoryStripTitle")}
+                      onSelect={(entry) => {
+                        if (entry.key !== "unscanned") {
+                          openCategory(entry.key as Category);
+                        }
+                      }}
+                      formatBytes={(bytes) => format.bytes(bytes)}
+                    />
+
+                    {currentOverview.gapBytes < 0 ? (
+                      <p className="font-body text-body-sm text-on-surface-variant">
+                        {t("overview.scannedExceeds")}
+                      </p>
+                    ) : null}
+
+                    <footer className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-outline-variant pt-4">
+                      <span className="font-mono text-mono-sm text-on-surface-variant">
+                        {t("common.files", { count: currentOverview.files })}
+                      </span>
+                      <span className="font-mono text-mono-sm text-on-surface-variant">
+                        {t("common.folders", {
+                          count: currentOverview.directories,
+                        })}
+                      </span>
+                      {currentOverview.hardLinkSaved > 0 ? (
+                        <span className="font-mono text-mono-sm text-on-surface-variant">
+                          {t("overview.statsHardLinks")}:{" "}
+                          {format.bytes(currentOverview.hardLinkSaved)}
+                        </span>
+                      ) : null}
+                      {currentOverview.gapBytes > 0 ? (
+                        <span className="font-mono text-mono-sm text-on-surface-variant">
+                          {t("category.unscanned")}:{" "}
+                          {format.bytes(currentOverview.gapBytes)}
+                        </span>
+                      ) : null}
+                      {currentOverview.errorCount > 0 ? (
+                        <button
+                          type="button"
+                          className="font-body text-body-sm text-warning hover:underline"
+                          onClick={() => setShowErrors((value) => !value)}
+                        >
+                          {t("overview.errorDetails", {
+                            entries: format.count(currentOverview.errorCount),
+                          })}
+                        </button>
+                      ) : null}
+                    </footer>
+
+                    {showErrors && currentOverview.errorSamples.length > 0 ? (
+                      <div className="rounded-lg border border-outline-variant bg-surface-low p-3 max-h-48 overflow-auto">
+                        <ul className="flex flex-col gap-0.5">
+                          {currentOverview.errorSamples.map((error) => (
+                            <li
+                              key={`${error.path}-${error.kind}`}
+                              className="font-mono text-mono-sm text-on-surface-variant truncate"
+                            >
+                              {error.path} · {t(`scanError.${error.kind}`)}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+                  </article>
+                </div>
+
+                <div className="xl:col-span-4 flex flex-col gap-gutter-lg">
+                  <article className="card relative overflow-hidden border-primary/25 bg-primary/[0.04] p-6 flex flex-col gap-4">
+                    <header className="flex flex-col gap-1">
+                      <span className="font-label text-[9.5px] font-bold uppercase tracking-[0.14em] text-primary">
+                        {t("overview.cleanupTitle")}
+                      </span>
+                      <span className="font-headline text-[38px] font-bold leading-none tracking-tight text-primary tabular-nums">
                         {format.bytes(currentOverview.cleanup.safeBytes)}
                       </span>
+                      <p className="font-body text-[11.5px] text-on-surface-variant">
+                        {t("overview.cleanupDesc")}
+                      </p>
                     </header>
 
                     {currentOverview.cleanup.rules.length > 0 ? (
-                      <ul className="flex flex-col gap-gutter-sm">
+                      <ul className="flex flex-col gap-2.5">
                         {currentOverview.cleanup.rules
                           .filter((rule) => rule.risk === "low")
-                          .slice(0, 4)
+                          .slice(0, 3)
                           .map((rule) => (
                             <li
                               key={rule.ruleId}
-                              className="flex items-center justify-between gap-gutter-sm"
+                              className="flex flex-col gap-1"
                             >
-                              <span className="font-body text-body-sm text-on-surface truncate">
-                                {t(cleanupRuleNameKey(rule.ruleId))}
-                              </span>
-                              <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">
-                                {format.bytes(rule.bytes)}
-                              </span>
+                              <div className="flex items-baseline justify-between gap-2">
+                                <span className="font-body text-[11.5px] text-on-surface truncate">
+                                  {t(cleanupRuleNameKey(rule.ruleId))}
+                                </span>
+                                <span className="font-mono text-[10.5px] text-on-surface-variant tabular-nums shrink-0">
+                                  {format.bytes(rule.bytes)}
+                                </span>
+                              </div>
+                              <div className="h-1 w-full overflow-hidden rounded-full bg-primary/10">
+                                <div
+                                  className="h-full rounded-full bg-primary"
+                                  style={{
+                                    width: `${Math.min(
+                                      100,
+                                      currentOverview.cleanup.safeBytes > 0
+                                        ? (rule.bytes /
+                                            currentOverview.cleanup.safeBytes) *
+                                            100
+                                        : 0,
+                                    )}%`,
+                                  }}
+                                />
+                              </div>
                             </li>
                           ))}
                       </ul>
                     ) : (
-                      <div className="flex flex-col gap-gutter-xs">
+                      <div className="flex flex-col gap-1">
                         <p className="font-label text-label-lg text-on-surface">
                           {t("overview.cleanupNone")}
                         </p>
@@ -502,20 +552,18 @@ export function OverviewView() {
                       </div>
                     )}
 
-                    <footer className="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
-                      <span className="font-body text-body-sm text-on-surface-variant">
-                        {t("overview.noPersonal")}
-                      </span>
-                      <button
-                        type="button"
-                        className="btn-primary"
-                        disabled={currentOverview.cleanup.potentialBytes === 0}
-                        onClick={() => navigate("cleanup")}
-                      >
-                        {t("overview.reviewAndFree")}
-                        <Icon name="arrow_forward" className="text-title-md" />
-                      </button>
-                    </footer>
+                    <button
+                      type="button"
+                      className="btn-primary w-full justify-between"
+                      disabled={currentOverview.cleanup.potentialBytes === 0}
+                      onClick={() => navigate("cleanup")}
+                    >
+                      {t("overview.reviewAndFree")}
+                      <Icon name="arrow_forward" className="text-title-md" />
+                    </button>
+                    <p className="font-body text-[10px] text-on-surface-variant/80">
+                      {t("overview.noPersonal")}
+                    </p>
                   </article>
 
                   <ScanDetails
@@ -523,6 +571,48 @@ export function OverviewView() {
                     name={selectedVolume?.name ?? currentOverview.rootName}
                     onShowErrors={() => setShowErrors(true)}
                   />
+
+                  <nav
+                    aria-label={t("nav.primary")}
+                    className="card p-2 flex flex-col"
+                  >
+                    {[
+                      {
+                        view: "map" as const,
+                        label: t("map.title"),
+                        icon: "donut_large",
+                      },
+                      {
+                        view: "largest" as const,
+                        label: t("largest.title"),
+                        icon: "bar_chart",
+                      },
+                      {
+                        view: "cleanup" as const,
+                        label: t("cleanup.title"),
+                        icon: "delete_sweep",
+                      },
+                    ].map((item) => (
+                      <button
+                        key={item.view}
+                        type="button"
+                        onClick={() => navigate(item.view)}
+                        className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-surface-low cursor-pointer"
+                      >
+                        <Icon
+                          name={item.icon}
+                          className="text-[17px] text-on-surface-variant group-hover:text-primary"
+                        />
+                        <span className="font-body text-[12px] text-on-surface">
+                          {item.label}
+                        </span>
+                        <Icon
+                          name="chevron_right"
+                          className="ml-auto text-[15px] text-on-surface-variant/60"
+                        />
+                      </button>
+                    ))}
+                  </nav>
                 </div>
               </section>
             )}
@@ -552,9 +642,9 @@ export function OverviewView() {
 function buildCategoryEntries(
   overview: ReturnType<typeof useAppStore.getState>["overview"],
   t: (key: string) => string,
-): CategoryTreemapEntry[] {
+): CategoryBarEntry[] {
   if (!overview) return [];
-  const entries: CategoryTreemapEntry[] = overview.categories
+  const entries: CategoryBarEntry[] = overview.categories
     .filter((entry) => entry.allocated > 0)
     .sort((a, b) => b.allocated - a.allocated)
     .map((entry) => ({

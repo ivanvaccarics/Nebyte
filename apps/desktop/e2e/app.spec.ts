@@ -23,7 +23,7 @@ test.describe("Nebyte UI against the mocked IPC layer", () => {
     await expect(
       page.getByRole("heading", { name: "Disk overview" }),
     ).toBeVisible();
-    await expect(page.getByText("Proportional map by category")).toBeVisible();
+    await expect(page.getByText("Share of used space")).toBeVisible();
     await expect(
       page.getByRole("button", { name: /Macintosh HD/ }),
     ).toBeVisible();
@@ -181,7 +181,10 @@ test.describe("Nebyte UI against the mocked IPC layer", () => {
     await page.goto("/?mock=1");
     await page.getByTestId("scan-button").click();
     await expect(
-      page.getByText("Provisional results", { exact: true }),
+      page
+        .getByRole("article")
+        .filter({ hasText: "Provisional results" })
+        .first(),
     ).toBeVisible();
     await page.getByRole("button", { name: "Cancel" }).first().click();
     await expect(

@@ -88,8 +88,8 @@ export function Sunburst({
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     context.clearRect(0, 0, size, size);
 
-    const outer = size * 0.47;
-    const inner = size * 0.24;
+    const outer = size * 0.48;
+    const inner = size * 0.27;
     const rings = Math.max(1, Math.min(MAX_RINGS, depthOf(root)));
     const ringWidth = (outer - inner) / rings;
     const segments: Segment[] = [];
@@ -115,7 +115,7 @@ export function Sunburst({
           end: cursorAngle + childSpan,
           inner: inner + ring * ringWidth,
           outer: inner + (ring + 1) * ringWidth,
-          fill: hexWithAlpha(color, Math.max(0.5, 0.96 - ring * 0.09)),
+          fill: hexWithAlpha(color, Math.max(0.32, 0.95 - ring * 0.16)),
           color,
         });
         walk(child, depth + 1, cursorAngle, childSpan);
@@ -152,7 +152,7 @@ export function Sunburst({
       .outerRadius((datum) => datum.outer)
       .startAngle((datum) => datum.start)
       .endAngle((datum) => datum.end)
-      .padAngle(0.0015)
+      .padAngle(0.004)
       .padRadius(inner);
 
     // d3.arc generates coordinates around the origin, so the canvas is

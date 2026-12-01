@@ -253,25 +253,32 @@ export function MapView() {
           </Banner>
         ) : null}
 
-        <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <nav
             aria-label={t("map.path")}
-            className="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-md text-on-surface-variant"
+            className="flex flex-wrap items-center gap-1.5"
           >
             {trail.map((crumb, index) => (
               <span
                 key={`${crumb.id}-${index}`}
-                className="flex items-center gap-gutter-xs"
+                className="flex items-center gap-1.5"
               >
-                {index > 0 ? <span aria-hidden="true">/</span> : null}
+                {index > 0 ? (
+                  <span
+                    aria-hidden="true"
+                    className="text-[12px] text-on-surface-variant/40"
+                  >
+                    ›
+                  </span>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => mapUpTo(index)}
                   aria-current={index === trail.length - 1 ? "page" : undefined}
-                  className={`px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container transition-colors duration-state-change ${
+                  className={`px-3 py-1.5 rounded-full border text-[11px] transition-colors duration-state-change ${
                     index === trail.length - 1
-                      ? "bg-surface-container text-on-surface font-medium"
-                      : "text-primary"
+                      ? "border-primary/30 bg-primary/[0.06] text-primary font-semibold"
+                      : "border-outline-variant bg-surface-lowest text-on-surface-variant hover:text-on-surface"
                   }`}
                 >
                   {crumb.label}
@@ -280,20 +287,20 @@ export function MapView() {
             ))}
           </nav>
 
-          <div className="flex flex-wrap items-center gap-gutter-sm">
-            <label className="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-variant cursor-pointer">
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex items-center gap-2 font-body text-[10.5px] text-on-surface-variant cursor-pointer">
               <input
                 type="checkbox"
                 checked={expandPackages}
                 onChange={(event) => setExpandPackages(event.target.checked)}
-                className="w-4 h-4 rounded-sm accent-primary"
+                className="w-3.5 h-3.5 rounded-[4px] accent-primary"
               />
               {t("map.expandPackages")}
             </label>
             <div
               role="tablist"
               aria-label={t("map.chartMode")}
-              className="inline-flex items-center p-gutter-xs rounded-md bg-surface-container border border-outline-variant gap-gutter-xs"
+              className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-low border border-outline-variant"
             >
               {(["sunburst", "treemap"] as const).map((mode) => (
                 <button
@@ -302,7 +309,7 @@ export function MapView() {
                   role="tab"
                   aria-selected={mapMode === mode}
                   onClick={() => setMapMode(mode)}
-                  className={`px-gutter-md py-gutter-xs rounded-sm font-label text-label-md transition-colors duration-state-change ${
+                  className={`px-3 py-1 rounded-lg font-label text-[10.5px] font-semibold transition-colors duration-state-change ${
                     mapMode === mode
                       ? "bg-surface-lowest text-primary shadow-sm"
                       : "text-on-surface-variant hover:text-on-surface"
@@ -414,7 +421,7 @@ export function MapView() {
               aria-label={t(
                 mapMode === "sunburst" ? "map.sunburst" : "map.treemap",
               )}
-              className="min-[1200px]:col-span-8 card card-pad flex flex-col gap-gutter-md"
+              className="min-[1200px]:col-span-8 card p-6 flex flex-col gap-4"
             >
               <div className="flex items-center justify-between gap-gutter-sm">
                 <div>
@@ -425,11 +432,11 @@ export function MapView() {
                 </div>
                 <button
                   type="button"
-                  className="btn-secondary !py-gutter-xs"
+                  className="btn-secondary"
                   onClick={() => mapUpTo(trail.length - 2)}
                   disabled={trail.length <= 1}
                 >
-                  <Icon name="arrow_upward" className="text-title-md" />
+                  <Icon name="arrow_upward" className="text-[16px]" />
                   {t("map.upOneLevel")}
                 </button>
               </div>
@@ -458,27 +465,29 @@ export function MapView() {
                 />
               )}
 
-              <footer className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
-                <p className="font-label text-label-sm text-on-surface-variant">
+              <footer className="flex flex-col gap-2 border-t border-outline-variant pt-3">
+                <p className="font-label text-[9.5px] font-semibold uppercase tracking-[0.12em] text-on-surface-variant/80">
                   {t("map.legendTitle")} · {t("map.legendBranch")}
                 </p>
-                <ul className="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+                <ul className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
                   {children.slice(0, 9).map((child) => (
                     <li
                       key={`${child.id}-${child.path}`}
-                      className="flex items-center gap-gutter-xs"
+                      className="flex items-center gap-1.5"
                     >
                       <span
-                        className="w-3 h-3 rounded-sm shrink-0"
+                        className="w-2 h-2 rounded-full shrink-0"
                         style={{
                           backgroundColor: branchColor(child.branch, theme),
                         }}
                       />
-                      <span className="font-body text-body-sm text-on-surface-variant">
+                      <span className="font-body text-[10.5px] text-on-surface">
                         {child.synthetic
                           ? t("map.otherItems", { count: child.omittedItems })
-                          : child.name}{" "}
-                        ({format.bytes(child.allocated)})
+                          : child.name}
+                      </span>
+                      <span className="font-mono text-[10px] text-on-surface-variant tabular-nums">
+                        {format.bytes(child.allocated)}
                       </span>
                     </li>
                   ))}
@@ -486,19 +495,20 @@ export function MapView() {
               </footer>
             </article>
 
-            <aside className="min-[1200px]:col-span-4 card card-pad flex flex-col gap-gutter-md">
-              <header className="border-b border-outline-variant pb-gutter-md">
+            <aside className="min-[1200px]:col-span-4 card p-6 flex flex-col gap-4">
+              <header>
                 <h2 className="section-title">{t("map.childrenTitle")}</h2>
                 <p className="meta-text">{t("map.childrenHint")}</p>
               </header>
 
-              <ul className="flex flex-col gap-gutter-xs max-h-[28rem] overflow-y-auto pr-1">
+              <ul className="flex flex-col gap-2 max-h-[30rem] overflow-y-auto pr-1">
                 {children.map((child) => {
                   const share =
                     root.allocated > 0
                       ? (child.allocated / root.allocated) * 100
                       : 0;
                   const isSelected = selected.has(child.id) && !child.synthetic;
+                  const color = branchColor(child.branch, theme);
                   return (
                     <li key={`${child.id}-${child.path}`}>
                       <button
@@ -516,45 +526,47 @@ export function MapView() {
                           });
                         }}
                         aria-label={`${child.synthetic ? t("map.otherItems", { count: child.omittedItems }) : child.name} · ${format.bytes(child.allocated)} · ${format.percent(share, 1)}`}
-                        className={`w-full p-gutter-md rounded-md border transition-colors duration-state-change flex items-center justify-between gap-gutter-sm text-left ${
+                        className={`relative w-full overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-colors duration-state-change ${
                           isSelected
-                            ? "bg-surface-variant border-primary"
-                            : "bg-surface-low border-outline-variant hover:border-primary"
+                            ? "border-primary/40 bg-primary/[0.06]"
+                            : "border-outline-variant bg-surface-low/60 hover:border-primary/40 hover:bg-surface-low"
                         }`}
                       >
-                        <div className="flex items-center gap-gutter-sm min-w-0">
-                          <span
-                            className="w-1.5 h-10 rounded-full shrink-0"
-                            style={{
-                              backgroundColor: branchColor(child.branch, theme),
-                            }}
-                          />
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-0 top-0 h-full w-[3px]"
+                          style={{ backgroundColor: color }}
+                        />
+                        <div className="flex items-start justify-between gap-3 pl-2">
                           <div className="min-w-0">
-                            <p className="font-body text-body-md font-medium text-on-surface truncate">
+                            <p className="font-body text-[12.5px] font-semibold text-on-surface truncate">
                               {child.synthetic
                                 ? t("map.otherItems", {
                                     count: child.omittedItems,
                                   })
                                 : child.name}
                             </p>
-                            <p className="font-mono text-mono-sm text-on-surface-variant">
+                            <p className="font-mono text-[10px] text-on-surface-variant">
                               {t("common.files", {
                                 count: child.fileCount,
                               })}{" "}
                               · {format.percent(share, 1)}
                             </p>
                           </div>
-                        </div>
-                        <div className="flex items-center gap-gutter-sm shrink-0">
-                          <span className="font-mono text-mono-md text-on-surface tabular-nums">
-                            {format.bytes(child.allocated)}
-                          </span>
-                          {isSelected ? (
-                            <Icon
-                              name="check_circle"
-                              className="text-primary text-body-lg"
-                            />
-                          ) : null}
+                          <div className="shrink-0 text-right">
+                            <p className="font-mono text-[11.5px] font-semibold text-on-surface tabular-nums">
+                              {format.bytes(child.allocated)}
+                            </p>
+                            <div className="mt-1.5 ml-auto h-[3px] w-16 overflow-hidden rounded-full bg-surface-container">
+                              <div
+                                className="h-full rounded-full"
+                                style={{
+                                  width: `${Math.min(100, share)}%`,
+                                  backgroundColor: color,
+                                }}
+                              />
+                            </div>
+                          </div>
                         </div>
                       </button>
                     </li>

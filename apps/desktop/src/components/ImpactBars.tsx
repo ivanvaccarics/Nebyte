@@ -33,10 +33,13 @@ export function ImpactBars({
   const max = Math.max(...items.map((item) => item.allocated), 1);
 
   return (
-    <article className="card card-pad flex flex-col gap-gutter-md">
-      <header className="flex flex-wrap items-start justify-between gap-gutter-md">
+    <article className="card p-6 flex flex-col gap-5">
+      <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="section-title">
+          <span className="font-label text-[9.5px] font-bold uppercase tracking-[0.14em] text-on-surface-variant/70">
+            {t("largest.impactTitle", { count: items.length })}
+          </span>
+          <h2 className="section-title mt-1">
             {t("largest.impactTitle", { count: items.length })}
           </h2>
           <p className="meta-text">
@@ -46,15 +49,16 @@ export function ImpactBars({
             })}
           </p>
         </div>
-        <span className="font-mono text-title-lg text-secondary tabular-nums">
+        <span className="font-mono text-[15px] font-semibold text-secondary tabular-nums">
           {format.bytes(sum)}
         </span>
       </header>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-end pt-gutter-sm">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 items-end">
         {items.map((item) => {
-          const height = Math.max(4, (item.allocated / max) * 100);
+          const height = Math.max(6, (item.allocated / max) * 100);
           const isSelected = selected.has(item.id);
+          const color = `var(--${CATEGORY_TOKEN[item.category]})`;
           return (
             <button
               key={item.id}
@@ -67,26 +71,30 @@ export function ImpactBars({
               }}
               aria-pressed={isSelected}
               title={`${item.name} · ${format.bytes(item.allocated)}`}
-              className={`flex flex-col gap-gutter-xs text-left rounded-sm p-1 transition-colors duration-state-change ${
-                isSelected ? "bg-surface-variant" : "hover:bg-surface-low"
+              className={`group flex min-w-0 flex-col gap-2 rounded-lg p-1.5 text-left transition-colors duration-state-change ${
+                isSelected
+                  ? "bg-primary/[0.06] ring-2 ring-primary/40"
+                  : "hover:bg-surface-low"
               }`}
             >
-              <span className="font-mono text-mono-sm text-on-surface tabular-nums truncate">
+              <span className="font-mono text-[10px] font-semibold text-on-surface-variant tabular-nums truncate">
                 {format.bytes(item.allocated)}
               </span>
-              <div className="w-full h-24 rounded-md bg-surface-low flex items-end overflow-hidden">
+              <div className="flex h-[104px] w-full items-end">
                 <div
-                  className="w-full rounded-t-sm"
-                  style={{
-                    height: `${height}%`,
-                    backgroundColor: `var(--${CATEGORY_TOKEN[item.category]})`,
-                  }}
-                />
+                  className="relative w-full overflow-hidden rounded-t-lg"
+                  style={{ height: `${height}%`, backgroundColor: color }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-3 bg-white/10"
+                  />
+                </div>
               </div>
-              <span className="font-body text-body-sm text-on-surface truncate w-full">
+              <span className="font-body text-[10.5px] font-semibold text-on-surface truncate w-full">
                 {item.name}
               </span>
-              <span className="font-mono text-[10px] text-on-surface-variant truncate w-full">
+              <span className="font-mono text-[9.5px] text-on-surface-variant/80 truncate w-full">
                 {format.shorten(item.path)}
               </span>
             </button>

@@ -21,7 +21,7 @@ export type MapMode = "sunburst" | "treemap";
 
 export interface Toast {
   id: number;
-  kind: "success" | "error" | "info";
+  kind: "success" | "error" | "info" | "warning";
   message: string;
 }
 
@@ -393,7 +393,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
         get().addToast("success", String(i18n.t("toast.scanComplete")));
         if (!event.overview) void get().refreshOverview();
       } else if (event.snapshot.status === "cancelled") {
-        get().addToast("info", String(i18n.t("toast.scanCancelled")));
+        get().addToast("warning", String(i18n.t("toast.scanCancelled")));
         void get().refreshOverview();
       } else {
         get().addToast("error", String(i18n.t("errors.scanFailed")));

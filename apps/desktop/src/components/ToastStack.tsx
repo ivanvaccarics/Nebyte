@@ -12,7 +12,7 @@ export function ToastStack() {
 
   return (
     <div
-      className="fixed bottom-6 right-6 z-50 flex max-w-sm flex-col gap-2"
+      className="fixed bottom-5 right-5 z-50 flex w-max max-w-[22rem] flex-col items-stretch gap-2"
       role="region"
       aria-label={t("app.tagline")}
       aria-live="polite"
@@ -23,12 +23,14 @@ export function ToastStack() {
             ? "text-success"
             : toast.kind === "error"
               ? "text-danger"
-              : "text-primary";
+              : toast.kind === "warning"
+                ? "text-warning"
+                : "text-primary";
         return (
           <div
             key={toast.id}
             role={toast.kind === "error" ? "alert" : "status"}
-            className="flex items-start gap-3 rounded-xl border border-outline-variant bg-surface-lowest px-3.5 py-3 shadow-lg"
+            className="flex w-full items-center gap-2.5 rounded-[13px] border border-outline-variant bg-surface-lowest px-3 py-2.5 shadow-md"
           >
             <Icon
               name={
@@ -36,21 +38,23 @@ export function ToastStack() {
                   ? "check_circle"
                   : toast.kind === "error"
                     ? "error"
-                    : "info"
+                    : toast.kind === "warning"
+                      ? "warning"
+                      : "info"
               }
               filled={toast.kind !== "info"}
-              className={`mt-px shrink-0 text-[18px] ${tone}`}
+              className={`shrink-0 text-[16px] ${tone}`}
             />
-            <p className="flex-1 font-body text-[12px] leading-snug text-on-surface">
+            <p className="flex-1 font-body text-[12px] leading-[1.35] text-on-surface">
               {toast.message}
             </p>
             <button
               type="button"
-              className="icon-button !h-6 !w-6 shrink-0"
+              className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-on-surface-variant/60 transition-colors hover:bg-surface-low hover:text-on-surface"
               aria-label={t("common.close")}
               onClick={() => dismiss(toast.id)}
             >
-              <Icon name="close" className="text-[14px]" />
+              <Icon name="close" className="text-[13px]" />
             </button>
           </div>
         );

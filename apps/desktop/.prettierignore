@@ -1,0 +1,7 @@
+node_modules
+dist
+src-tauri
+screenshots
+scripts
+*.png
+*.woff2

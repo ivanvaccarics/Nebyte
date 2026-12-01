@@ -1,0 +1,27 @@
+[package]
+name = "nebyte-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Scanning engine and domain model for Nebyte"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+crossbeam-deque.workspace = true
+crossbeam-utils.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+criterion.workspace = true
+
+[[bin]]
+name = "nebyte-scan"
+path = "src/bin/nebyte-scan.rs"
+
+[[bench]]
+name = "scan"
+harness = false

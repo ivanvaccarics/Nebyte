@@ -1,0 +1,17 @@
+[package]
+name = "nebyte-platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "OS integration for Nebyte: volumes, Trash, reveal and protection rules"
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+sysinfo.workspace = true
+trash.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

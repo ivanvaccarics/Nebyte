@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "description": "Nebyte classification rules. Precedence: specific path rule, package rule, inherited package category, extension, Other. Category totals must always add up to the scanned total.",
+  "pathRules": [
+    {
+      "id": "macos.caches.user",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Caches",
+        "/Library/Caches",
+        "~/.cache",
+        "~/.npm",
+        "~/.yarn",
+        "~/.pnpm-store",
+        "~/.bun/install/cache",
+        "~/.local/share/Trash"
+      ],
+      "category": "caches"
+    },
+    {
+      "id": "macos.development",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Developer",
+        "/Library/Developer",
+        "~/.cargo",
+        "~/.rustup",
+        "~/.nvm",
+        "~/.gradle",
+        "~/.m2",
+        "~/.local/share/pnpm",
+        "~/.npm/_cacache",
+        "~/Developer"
+      ],
+      "category": "development"
+    },
+    {
+      "id": "macos.apps.containers",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Containers",
+        "~/Library/Group Containers",
+        "~/Parallels",
+        "~/.docker",
+        "/Applications",
+        "~/Applications",
+        "/Library/Application Support"
+      ],
+      "category": "apps"
+    },
+    {
+      "id": "macos.media",
+      "os": "macos",
+      "prefixes": [
+        "~/Movies",
+        "~/Music",
+        "~/Pictures",
+        "~/TV"
+      ],
+      "category": "video"
+    },
+    {
+      "id": "macos.documents",
+      "os": "macos",
+      "prefixes": [
+        "~/Documents",
+        "~/Desktop",
+        "~/Public",
+        "~/Library/Mobile Documents",
+        "~/Library/CloudStorage"
+      ],
+      "category": "documents"
+    },
+    {
+      "id": "macos.system.core",
+      "os": "macos",
+      "prefixes": [
+        "/System",
+        "/Library",
+        "/usr",
+        "/bin",
+        "/sbin",
+        "/etc",
+        "/private",
+        "/var",
+        "/dev",
+        "/opt",
+        "/cores",
+        "/Volumes",
+        "/.Spotlight-V100",
+        "/.fseventsd",
+        "/.Trashes"
+      ],
+      "category": "system"
+    },
+    {
+      "id": "macos.system.library",
+      "os": "macos",
+      "prefixes": [
+        "~/Library"
+      ],
+      "category": "system"
+    },
+    {
+      "id": "linux.caches",
+      "os": "linux",
+      "prefixes": [
+        "~/.cache",
+        "/var/cache",
+        "/tmp",
+        "/var/tmp"
+      ],
+      "category": "caches"
+    },
+    {
+      "id": "linux.development",
+      "os": "linux",
+      "prefixes": [
+        "~/.cargo",
+        "~/.rustup",
+        "~/.nvm",
+        "~/.gradle",
+        "~/.m2",
+        "~/node_modules",
+        "~/.local/share/pnpm"
+      ],
+      "category": "development"
+    },
+    {
+      "id": "linux.apps.containers",
+      "os": "linux",
+      "prefixes": [
+        "~/.local/share/docker",
+        "/var/lib/docker",
+        "~/snap",
+        "/var/lib/flatpak"
+      ],
+      "category": "apps"
+    },
+    {
+      "id": "linux.media",
+      "os": "linux",
+      "prefixes": [
+        "~/Videos",
+        "~/Music",
+        "~/Pictures"
+      ],
+      "category": "video"
+    },
+    {
+      "id": "linux.documents",
+      "os": "linux",
+      "prefixes": [
+        "~/Documents",
+        "~/Desktop",
+        "~/Public"
+      ],
+      "category": "documents"
+    },
+    {
+      "id": "linux.system.core",
+      "os": "linux",
+      "prefixes": [
+        "/usr",
+        "/etc",
+        "/var",
+        "/boot",
+        "/lib",
+        "/lib64",
+        "/bin",
+        "/sbin",
+        "/opt",
+        "/proc",
+        "/sys",
+        "/dev",
+        "/run"
+      ],
+      "category": "system"
+    },
+    {
+      "id": "windows.caches",
+      "os": "windows",
+      "prefixes": [
+        "%LOCALAPPDATA%\\Temp",
+        "%LOCALAPPDATA%\\Microsoft\\Windows\\INetCache",
+        "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer",
+        "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalCache",
+        "%USERPROFILE%\\.cache"
+      ],
+      "category": "caches"
+    },
+    {
+      "id": "windows.development",
+      "os": "windows",
+      "prefixes": [
+        "%USERPROFILE%\\.cargo",
+        "%USERPROFILE%\\.rustup",
+        "%USERPROFILE%\\.gradle",
+        "%USERPROFILE%\\.m2",
+        "%LOCALAPPDATA%\\Programs",
+        "%APPDATA%\\npm-cache"
+      ],
+      "category": "development"
+    },
+    {
+      "id": "windows.apps",
+      "os": "windows",
+      "prefixes": [
+        "%LOCALAPPDATA%\\Packages",
+        "%LOCALAPPDATA%\\Docker",
+        "%USERPROFILE%\\.docker",
+        "%LOCALAPPDATA%\\Programs\\Microsoft VS Code"
+      ],
+      "category": "apps"
+    },
+    {
+      "id": "windows.media",
+      "os": "windows",
+      "prefixes": [
+        "%USERPROFILE%\\Videos",
+        "%USERPROFILE%\\Pictures",
+        "%USERPROFILE%\\Music"
+      ],
+      "category": "video"
+    },
+    {
+      "id": "windows.documents",
+      "os": "windows",
+      "prefixes": [
+        "%USERPROFILE%\\Documents",
+        "%USERPROFILE%\\Desktop"
+      ],
+      "category": "documents"
+    },
+    {
+      "id": "windows.system",
+      "os": "windows",
+      "prefixes": [
+        "C:\\Windows",
+        "C:\\Program Files",
+        "C:\\Program Files (x86)",
+        "C:\\ProgramData",
+        "C:\\$Recycle.Bin",
+        "C:\\System Volume Information"
+      ],
+      "category": "system"
+    }
+  ],
+  "segmentRules": [
+    {
+      "segments": [
+        "node_modules",
+        ".git",
+        "deriveddata"
+      ],
+      "category": "development"
+    },
+    {
+      "segments": [
+        ".build",
+        ".next",
+        ".nuxt",
+        ".venv",
+        "venv",
+        "__pycache__",
+        ".terraform",
+        ".gradle",
+        "pods",
+        ".swiftpm",
+        ".tox",
+        "cmake-build-debug",
+        "cmake-build-release"
+      ],
+      "category": "development"
+    },
+    {
+      "segments": [
+        "target"
+      ],
+      "category": "development"
+    }
+  ],
+  "packageRules": [
+    {
+      "extensions": [
+        ".xcodeproj",
+        ".xcworkspace",
+        ".swiftpm",
+        ".playground"
+      ],
+      "category": "development"
+    },
+    {
+      "extensions": [
+        ".app",
+        ".appex",
+        ".bundle",
+        ".framework",
+        ".plugin"
+      ],
+      "category": "apps"
+    },
+    {
+      "extensions": [
+        ".pvm",
+        ".vmwarevm",
+        ".vbox",
+        ".docker"
+      ],
+      "category": "apps"
+    },
+    {
+      "extensions": [
+        ".logicx",
+        ".band",
+        ".fcpbundle",
+        ".imovielibrary",
+        ".tvlibrary",
+        ".photoslibrary",
+        ".aplibrary",
+        ".musiclibrary"
+      ],
+      "category": "video"
+    },
+    {
+      "extensions": [
+        ".pages",
+        ".numbers",
+        ".key",
+        ".rtfd",
+        ".scriv",
+        ".sketch"
+      ],
+      "category": "documents"
+    },
+    {
+      "extensions": [
+        ".sparsebundle",
+        ".sparseimage"
+      ],
+      "category": "archives"
+    }
+  ],
+  "extensionRules": [
+    {
+      "category": "video",
+      "extensions": [
+        "mov",
+        "mp4",
+        "m4v",
+        "mkv",
+        "avi",
+        "webm",
+        "mpg",
+        "mpeg",
+        "m2ts",
+        "mts",
+        "mxf",
+        "braw",
+        "r3d",
+        "arw",
+        "cr2",
+        "cr3",
+        "nef",
+        "dng",
+        "raf",
+        "orf",
+        "heic",
+        "jpg",
+        "jpeg",
+        "png",
+        "gif",
+        "webp",
+        "tif",
+        "tiff",
+        "bmp",
+        "psd",
+        "ai",
+        "aep",
+        "prproj",
+        "aaf",
+        "wav",
+        "mp3",
+        "flac",
+        "aac",
+        "m4a",
+        "aiff",
+        "alac",
+        "ogg",
+        "opus",
+        "wma",
+        "aepx",
+        "prtl",
+        "fcpxml"
+      ]
+    },
+    {
+      "category": "apps",
+      "extensions": [
+        "exe",
+        "msix",
+        "appx",
+        "ipa",
+        "apk"
+      ]
+    },
+    {
+      "category": "development",
+      "extensions": [
+        "rs",
+        "swift",
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "py",
+        "pyc",
+        "go",
+        "java",
+        "kt",
+        "kts",
+        "c",
+        "cc",
+        "cpp",
+        "cxx",
+        "h",
+        "hpp",
+        "m",
+        "mm",
+        "cs",
+        "rb",
+        "php",
+        "sh",
+        "bash",
+        "zsh",
+        "fish",
+        "pl",
+        "lua",
+        "dart",
+        "scala",
+        "clj",
+        "ex",
+        "exs",
+        "erl",
+        "hs",
+        "ml",
+        "fs",
+        "fsx",
+        "sql",
+        "graphql",
+        "proto",
+        "toml",
+        "yaml",
+        "yml",
+        "ini",
+        "json",
+        "jsonc",
+        "lock",
+        "gradle",
+        "podspec",
+        "xcconfig",
+        "xcsettings",
+        "pbxproj",
+        "storyboard",
+        "xib",
+        "strings",
+        "resx",
+        "cmake",
+        "mk",
+        "dockerfile",
+        "gitignore",
+        "env",
+        "map",
+        "wasm"
+      ]
+    },
+    {
+      "category": "system",
+      "extensions": [
+        "plist",
+        "kext",
+        "so",
+        "dll",
+        "sys",
+        "drv",
+        "efi",
+        "icns",
+        "car",
+        "ko",
+        "service",
+        "desktop",
+        "rules",
+        "a",
+        "rlib"
+      ]
+    },
+    {
+      "category": "archives",
+      "extensions": [
+        "zip",
+        "tar",
+        "gz",
+        "tgz",
+        "bz2",
+        "xz",
+        "7z",
+        "rar",
+        "dmg",
+        "iso",
+        "pkg",
+        "mpkg",
+        "ipsw",
+        "jar",
+        "war",
+        "ear",
+        "deb",
+        "rpm",
+        "appimage",
+        "nupkg",
+        "cab",
+        "zst",
+        "lz4",
+        "lzma",
+        "sit",
+        "sitx"
+      ]
+    },
+    {
+      "category": "documents",
+      "extensions": [
+        "pdf",
+        "doc",
+        "docx",
+        "xls",
+        "xlsx",
+        "ppt",
+        "pptx",
+        "txt",
+        "md",
+        "markdown",
+        "rtf",
+        "odt",
+        "ods",
+        "odp",
+        "pages",
+        "numbers",
+        "key",
+        "csv",
+        "tsv",
+        "epub",
+        "mobi",
+        "tex",
+        "bib",
+        "epub3",
+        "heif"
+      ]
+    },
+    {
+      "category": "caches",
+      "extensions": [
+        "log",
+        "log1",
+        "tmp",
+        "temp",
+        "cache",
+        "bak",
+        "old",
+        "part",
+        "crdownload",
+        "download",
+        "tracev3",
+        "spin",
+        "diag"
+      ]
+    }
+  ]
+}

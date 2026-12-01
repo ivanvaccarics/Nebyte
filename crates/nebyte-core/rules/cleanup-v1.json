@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "description": "Cleanup rules for Nebyte 1.0. A name or extension alone never makes an item safe: every rule matches an explicit path and is reviewed before anything is moved to the Trash. Low-risk rules are recreatable caches and build output.",
+  "rules": [
+    {
+      "id": "xcode.derived_data",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Developer/Xcode/DerivedData"
+      ],
+      "risk": "low",
+      "recovery": "low",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": "Xcode",
+      "nameKey": "cleanupRule.xcodeDerivedData.name",
+      "explanationKey": "cleanupRule.xcodeDerivedData.explanation",
+      "consequenceKey": "cleanupRule.xcodeDerivedData.consequence"
+    },
+    {
+      "id": "xcode.device_support",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Developer/Xcode/iOS DeviceSupport",
+        "~/Library/Developer/Xcode/watchOS DeviceSupport",
+        "~/Library/Developer/Xcode/tvOS DeviceSupport",
+        "~/Library/Developer/Xcode/visionOS DeviceSupport"
+      ],
+      "risk": "low",
+      "recovery": "medium",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": null,
+      "nameKey": "cleanupRule.xcodeDeviceSupport.name",
+      "explanationKey": "cleanupRule.xcodeDeviceSupport.explanation",
+      "consequenceKey": "cleanupRule.xcodeDeviceSupport.consequence"
+    },
+    {
+      "id": "xcode.simulator_caches",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Developer/CoreSimulator/Caches"
+      ],
+      "risk": "low",
+      "recovery": "low",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": "Simulator",
+      "nameKey": "cleanupRule.xcodeSimulatorCaches.name",
+      "explanationKey": "cleanupRule.xcodeSimulatorCaches.explanation",
+      "consequenceKey": "cleanupRule.xcodeSimulatorCaches.consequence"
+    },
+    {
+      "id": "xcode.module_cache",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Developer/Xcode/ModuleCache.noindex"
+      ],
+      "risk": "low",
+      "recovery": "low",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": null,
+      "nameKey": "cleanupRule.xcodeModuleCache.name",
+      "explanationKey": "cleanupRule.xcodeModuleCache.explanation",
+      "consequenceKey": "cleanupRule.xcodeModuleCache.consequence"
+    },
+    {
+      "id": "homebrew.cache",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Caches/Homebrew"
+      ],
+      "risk": "low",
+      "recovery": "low",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": null,
+      "nameKey": "cleanupRule.homebrewCache.name",
+      "explanationKey": "cleanupRule.homebrewCache.explanation",
+      "consequenceKey": "cleanupRule.homebrewCache.consequence"
+    },
+    {
+      "id": "npm.cache",
+      "os": "macos",
+      "prefixes": [
+        "~/.npm/_cacache"
+      ],
+      "risk": "low",
+      "recovery": "low",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": null,
+      "nameKey": "cleanupRule.npmCache.name",
+      "explanationKey": "cleanupRule.npmCache.explanation",
+      "consequenceKey": "cleanupRule.npmCache.consequence"
+    },
+    {
+      "id": "pnpm.store",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/pnpm/store",
+        "~/.pnpm-store"
+      ],
+      "risk": "low",
+      "recovery": "low",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": null,
+      "nameKey": "cleanupRule.pnpmStore.name",
+      "explanationKey": "cleanupRule.pnpmStore.explanation",
+      "consequenceKey": "cleanupRule.pnpmStore.consequence"
+    },
+    {
+      "id": "pip.cache",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Caches/pip"
+      ],
+      "risk": "low",
+      "recovery": "low",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": null,
+      "nameKey": "cleanupRule.pipCache.name",
+      "explanationKey": "cleanupRule.pipCache.explanation",
+      "consequenceKey": "cleanupRule.pipCache.consequence"
+    },
+    {
+      "id": "cargo.registry",
+      "os": "macos",
+      "prefixes": [
+        "~/.cargo/registry/cache"
+      ],
+      "risk": "low",
+      "recovery": "low",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": null,
+      "nameKey": "cleanupRule.cargoRegistry.name",
+      "explanationKey": "cleanupRule.cargoRegistry.explanation",
+      "consequenceKey": "cleanupRule.cargoRegistry.consequence"
+    },
+    {
+      "id": "swiftpm.cache",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Caches/org.swift.swiftpm",
+        "~/Library/Caches/org.swift.swiftpm.xcode"
+      ],
+      "risk": "low",
+      "recovery": "low",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": null,
+      "nameKey": "cleanupRule.swiftpmCache.name",
+      "explanationKey": "cleanupRule.swiftpmCache.explanation",
+      "consequenceKey": "cleanupRule.swiftpmCache.consequence"
+    },
+    {
+      "id": "gradle.caches",
+      "os": "macos",
+      "prefixes": [
+        "~/.gradle/caches"
+      ],
+      "risk": "medium",
+      "recovery": "medium",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": null,
+      "nameKey": "cleanupRule.gradleCaches.name",
+      "explanationKey": "cleanupRule.gradleCaches.explanation",
+      "consequenceKey": "cleanupRule.gradleCaches.consequence"
+    },
+    {
+      "id": "xcode.archives",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Developer/Xcode/Archives"
+      ],
+      "risk": "high",
+      "recovery": "high",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": "Xcode",
+      "nameKey": "cleanupRule.xcodeArchives.name",
+      "explanationKey": "cleanupRule.xcodeArchives.explanation",
+      "consequenceKey": "cleanupRule.xcodeArchives.consequence"
+    },
+    {
+      "id": "simulator.devices",
+      "os": "macos",
+      "prefixes": [
+        "~/Library/Developer/CoreSimulator/Devices"
+      ],
+      "risk": "high",
+      "recovery": "high",
+      "minDepth": 1,
+      "maxDepth": 64,
+      "requiresProcessClosed": "Simulator",
+      "nameKey": "cleanupRule.simulatorDevices.name",
+      "explanationKey": "cleanupRule.simulatorDevices.explanation",
+      "consequenceKey": "cleanupRule.simulatorDevices.consequence"
+    }
+  ]
+}

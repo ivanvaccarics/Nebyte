@@ -1,0 +1,13 @@
+mockup/
+docs/
+node_modules/
+target/
+dist/
+.DS_Store
+*.log
+apps/desktop/src-tauri/gen/
+apps/desktop/test-results/
+apps/desktop/playwright-report/
+.figcraft-control/
+figcraft-control/
+test.png

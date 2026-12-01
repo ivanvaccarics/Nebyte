@@ -175,6 +175,21 @@ test.describe("Nebyte UI against the mocked IPC layer", () => {
     ).toBeVisible();
   });
 
+  test("the scan menu offers a folder scan", async ({ page }) => {
+    await page.goto("/?mock=1");
+    await page.getByRole("button", { name: "Scan options" }).click();
+    await expect(
+      page.getByRole("menuitem", { name: "Scan disk" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("menuitem", { name: "Scan folder" }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("menuitem", { name: "Scan folder" }),
+    ).toHaveCount(0);
+  });
+
   test("scanning shows provisional results and can be cancelled", async ({
     page,
   }) => {

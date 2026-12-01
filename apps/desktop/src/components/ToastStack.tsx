@@ -12,46 +12,49 @@ export function ToastStack() {
 
   return (
     <div
-      className="fixed bottom-gutter-xl right-gutter-xl z-50 flex flex-col gap-gutter-sm max-w-sm"
+      className="fixed bottom-6 right-6 z-50 flex max-w-sm flex-col gap-2"
       role="region"
       aria-label={t("app.tagline")}
       aria-live="polite"
     >
-      {toasts.map((toast) => (
-        <div
-          key={toast.id}
-          role={toast.kind === "error" ? "alert" : "status"}
-          className="flex items-start gap-gutter-sm rounded-md border border-outline-variant bg-surface-lowest shadow-lg px-gutter-md py-gutter-sm"
-        >
-          <Icon
-            name={
-              toast.kind === "success"
-                ? "check_circle"
-                : toast.kind === "error"
-                  ? "error"
-                  : "info"
-            }
-            className={`text-title-lg ${
-              toast.kind === "success"
-                ? "text-success"
-                : toast.kind === "error"
-                  ? "text-danger"
-                  : "text-primary"
-            }`}
-          />
-          <p className="flex-1 font-body text-body-sm text-on-surface">
-            {toast.message}
-          </p>
-          <button
-            type="button"
-            className="icon-button !w-7 !h-7"
-            aria-label={t("common.close")}
-            onClick={() => dismiss(toast.id)}
+      {toasts.map((toast) => {
+        const tone =
+          toast.kind === "success"
+            ? "text-success"
+            : toast.kind === "error"
+              ? "text-danger"
+              : "text-primary";
+        return (
+          <div
+            key={toast.id}
+            role={toast.kind === "error" ? "alert" : "status"}
+            className="flex items-start gap-3 rounded-xl border border-outline-variant bg-surface-lowest px-3.5 py-3 shadow-lg"
           >
-            <Icon name="close" className="text-body-md" />
-          </button>
-        </div>
-      ))}
+            <Icon
+              name={
+                toast.kind === "success"
+                  ? "check_circle"
+                  : toast.kind === "error"
+                    ? "error"
+                    : "info"
+              }
+              filled={toast.kind !== "info"}
+              className={`mt-px shrink-0 text-[18px] ${tone}`}
+            />
+            <p className="flex-1 font-body text-[12px] leading-snug text-on-surface">
+              {toast.message}
+            </p>
+            <button
+              type="button"
+              className="icon-button !h-6 !w-6 shrink-0"
+              aria-label={t("common.close")}
+              onClick={() => dismiss(toast.id)}
+            >
+              <Icon name="close" className="text-[14px]" />
+            </button>
+          </div>
+        );
+      })}
     </div>
   );
 }

@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { pickFolder } from "../lib/ipc";
 import { useFormat } from "../lib/useFormat";
 import { useAppStore } from "../store/app";
 import { Icon } from "./Icon";
 
 interface TopBarProps {
-  onScan: () => void;
   onCancel: () => void;
 }
 
@@ -25,7 +25,7 @@ function titleFor(view: string): string {
   }
 }
 
-export function TopBar({ onScan, onCancel }: TopBarProps) {
+export function TopBar({ onCancel }: TopBarProps) {
   const { t } = useTranslation();
   const format = useFormat();
   const view = useAppStore((state) => state.view);
@@ -35,6 +35,12 @@ export function TopBar({ onScan, onCancel }: TopBarProps) {
   const overview = useAppStore((state) => state.overview);
   const scanning = useAppStore((state) => state.scanning);
   const progress = useAppStore((state) => state.progress);
+  const selectedVolumeId = useAppStore((state) => state.selectedVolumeId);
+  const scan = useAppStore((state) => state.scan);
+  const navigate = useAppStore((state) => state.navigate);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   // Relative timestamps need a gentle refresh; the scan event updates live.
   const [, setTick] = useState(0);
@@ -46,7 +52,24 @@ export function TopBar({ onScan, onCancel }: TopBarProps) {
     return () => window.clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
   const isSettings = view === "settings";
+  const folderSession = session?.scope === "folder";
   const contextLabel = isSettings
     ? t("app.name")
     : view === "disks"
@@ -65,6 +88,54 @@ export function TopBar({ onScan, onCancel }: TopBarProps) {
 
   const percent = progress?.estimatePercent ?? null;
 
+  const scanDisk = () => {
+    setMenuOpen(false);
+    const target =
+      volumes.find((volume) => volume.id === selectedVolumeId) ??
+      volumes.find((volume) => volume.isBoot) ??
+      volumes[0];
+    if (target) void scan(target.id);
+    else navigate("disks");
+  };
+
+  const scanFolder = async () => {
+    setMenuOpen(false);
+    const path = await pickFolder(t("topbar.scanFolder"));
+    if (path) await scan(undefined, path);
+  };
+
+  const rescanFolder = () => {
+    setMenuOpen(false);
+    if (session?.scope === "folder") void scan(undefined, session.root);
+  };
+
+  const primaryAction = folderSession ? rescanFolder : scanDisk;
+
+  const menuItems = [
+    ...(folderSession
+      ? [
+          {
+            key: "rescan",
+            icon: "refresh",
+            label: t("topbar.rescanFolder"),
+            onSelect: rescanFolder,
+          },
+        ]
+      : []),
+    {
+      key: "disk",
+      icon: "hard_drive",
+      label: t("topbar.scanDisk"),
+      onSelect: scanDisk,
+    },
+    {
+      key: "folder",
+      icon: "folder_open",
+      label: t("topbar.scanFolder"),
+      onSelect: () => void scanFolder(),
+    },
+  ];
+
   return (
     <header className="relative bg-surface-lowest border-b border-outline-variant px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
@@ -78,7 +149,9 @@ export function TopBar({ onScan, onCancel }: TopBarProps) {
                 ? "tune"
                 : view === "disks"
                   ? "laptop_mac"
-                  : "hard_drive"
+                  : folderSession
+                    ? "folder"
+                    : "hard_drive"
             }
             className="text-[13px] text-primary shrink-0"
           />
@@ -116,16 +189,60 @@ export function TopBar({ onScan, onCancel }: TopBarProps) {
             <span className="hidden lg:inline font-body text-[11px] text-on-surface-variant/80">
               {lastScan}
             </span>
-            <button
-              type="button"
-              className="btn-primary"
-              data-testid="scan-button"
-              onClick={onScan}
-              disabled={volumes.length === 0}
-            >
-              <Icon name="radar" className="text-[17px]" />
-              <span>{t("topbar.scanDisk")}</span>
-            </button>
+            <div ref={menuRef} className="relative inline-flex">
+              <button
+                type="button"
+                className="btn-primary !rounded-r-none"
+                data-testid="scan-button"
+                onClick={primaryAction}
+              >
+                <Icon
+                  name={folderSession ? "refresh" : "radar"}
+                  className="text-[17px]"
+                />
+                <span>
+                  {folderSession
+                    ? t("topbar.rescanFolder")
+                    : t("topbar.scanDisk")}
+                </span>
+              </button>
+              <button
+                type="button"
+                aria-label={t("topbar.scanOptions")}
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((open) => !open)}
+                className="btn-primary !rounded-l-none !px-2 border-l border-on-primary/25"
+              >
+                <Icon name="expand_more" className="text-[16px]" />
+              </button>
+
+              {menuOpen ? (
+                <div
+                  role="menu"
+                  aria-label={t("topbar.scanOptions")}
+                  className="absolute right-0 top-full z-40 mt-2 w-60 rounded-xl border border-outline-variant bg-surface-lowest p-1 shadow-xl"
+                >
+                  {menuItems.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      role="menuitem"
+                      onClick={item.onSelect}
+                      className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left transition-colors hover:bg-surface-low"
+                    >
+                      <Icon
+                        name={item.icon}
+                        className="text-[16px] text-on-surface-variant"
+                      />
+                      <span className="font-body text-[12px] text-on-surface">
+                        {item.label}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </div>
         )}
       </div>

@@ -48,7 +48,9 @@
     "scanning": "Scansione",
     "volumes": "{{count}} volumi",
     "volumeCount": "{{count}} volumi",
-    "folderScope": "Cartella"
+    "folderScope": "Cartella",
+    "scanOptions": "Opzioni di scansione",
+    "rescanFolder": "Ripeti scansione cartella"
   },
   "category": {
     "video": "Video e media",

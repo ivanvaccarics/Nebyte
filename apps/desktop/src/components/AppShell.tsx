@@ -19,8 +19,6 @@ export function AppShell() {
   const navigate = useAppStore((state) => state.navigate);
   const scan = useAppStore((state) => state.scan);
   const cancelScan = useAppStore((state) => state.cancelScan);
-  const selectedVolumeId = useAppStore((state) => state.selectedVolumeId);
-  const session = useAppStore((state) => state.session);
   const [dragging, setDragging] = useState(false);
 
   useEffect(() => {
@@ -43,24 +41,11 @@ export function AppShell() {
     };
   }, [scan]);
 
-  const startScan = () => {
-    if (selectedVolumeId) {
-      void scan(selectedVolumeId);
-      return;
-    }
-    if (session?.scope === "folder") {
-      void scan(undefined, session.root);
-      return;
-    }
-    navigate("disks");
-  };
-
   return (
     <div className="h-screen flex app-canvas text-on-surface">
       <NavRail onNavigate={navigate} />
       <div className="flex-1 min-w-0 flex flex-col">
         <TopBar
-          onScan={startScan}
           onCancel={() => {
             void cancelScan();
           }}

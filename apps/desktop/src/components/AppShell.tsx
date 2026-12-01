@@ -56,7 +56,7 @@ export function AppShell() {
   };
 
   return (
-    <div className="h-screen flex bg-surface text-on-surface">
+    <div className="h-screen flex app-canvas text-on-surface">
       <NavRail onNavigate={navigate} />
       <div className="flex-1 min-w-0 flex flex-col">
         <TopBar

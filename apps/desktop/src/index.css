@@ -34,92 +34,97 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------- tokens
+   "Aurora" palette. Light is the default; .dark carries the parity values.
+   Every component reads these names, so a theme change never touches code. */
 :root {
   color-scheme: light;
 
-  --surface: 247 250 250;
-  --surface-dim: 215 219 218;
+  --surface: 244 246 242;
+  --surface-dim: 233 237 230;
   --surface-bright: 255 255 255;
   --surface-lowest: 255 255 255;
-  --surface-low: 241 244 244;
-  --surface-container: 235 238 238;
-  --surface-high: 229 233 232;
-  --surface-highest: 224 227 227;
-  --on-surface: 24 28 28;
-  --on-surface-variant: 62 73 73;
-  --surface-variant: 218 229 229;
-  --outline: 110 121 121;
-  --outline-variant: 190 201 201;
-  --primary: 0 89 92;
+  --surface-low: 247 249 245;
+  --surface-container: 239 243 238;
+  --surface-high: 231 236 229;
+  --surface-highest: 222 229 220;
+  --on-surface: 15 26 34;
+  --on-surface-variant: 87 99 111;
+  --surface-variant: 221 229 220;
+  --outline: 107 120 133;
+  --outline-variant: 227 232 225;
+  --primary: 15 118 110;
   --on-primary: 255 255 255;
-  --primary-container: 13 115 119;
-  --on-primary-container: 162 245 249;
-  --secondary: 161 62 40;
+  --primary-container: 13 148 136;
+  --on-primary-container: 236 253 245;
+  --secondary: 190 18 60;
   --on-secondary: 255 255 255;
-  --secondary-container: 255 218 210;
-  --on-secondary-container: 114 28 9;
-  --danger: 186 26 26;
+  --secondary-container: 255 228 230;
+  --on-secondary-container: 136 19 55;
+  --danger: 220 38 38;
   --on-danger: 255 255 255;
-  --danger-container: 255 218 214;
-  --on-danger-container: 147 0 10;
-  --warning: 138 74 0;
-  --success: 22 101 52;
-  --inverse: 45 49 49;
-  --on-inverse: 238 241 241;
+  --danger-container: 254 226 226;
+  --on-danger-container: 153 27 27;
+  --warning: 180 83 9;
+  --success: 4 120 87;
+  --inverse: 15 26 34;
+  --on-inverse: 244 246 242;
+  --brand-2: 124 58 237;
 
-  --chart-apps: #0d7377;
-  --chart-media: #e26f54;
-  --chart-system: #3d8b8f;
-  --chart-dev: #aa663f;
-  --chart-archives: #5c6767;
-  --chart-documents: #62519e;
-  --chart-caches: #9a6f3d;
-  --chart-other: #768181;
-  --chart-unscanned: #c9d2d2;
-  --chart-code: #00595c;
-  --chart-code-alt: #7a8f8f;
+  --chart-apps: #0f766e;
+  --chart-media: #e11d48;
+  --chart-system: #0e7490;
+  --chart-dev: #d97706;
+  --chart-archives: #64748b;
+  --chart-documents: #0ea5e9;
+  --chart-caches: #7c3aed;
+  --chart-other: #94a3b8;
+  --chart-unscanned: #d6dcd4;
+  --chart-code: #0f766e;
+  --chart-code-alt: #94a3b8;
 }
 
 .dark {
   color-scheme: dark;
 
-  --surface: 16 20 20;
-  --surface-dim: 16 20 20;
-  --surface-bright: 54 58 58;
-  --surface-lowest: 11 15 15;
-  --surface-low: 24 28 28;
-  --surface-container: 28 32 32;
-  --surface-high: 39 43 43;
-  --surface-highest: 49 54 54;
-  --on-surface: 224 227 227;
-  --on-surface-variant: 190 201 201;
-  --surface-variant: 62 73 73;
-  --outline: 136 147 147;
-  --outline-variant: 62 73 73;
-  --primary: 129 212 216;
-  --on-primary: 0 55 57;
-  --primary-container: 13 115 119;
-  --on-primary-container: 162 245 249;
-  --secondary: 255 180 163;
-  --on-secondary: 98 16 1;
-  --secondary-container: 130 39 20;
-  --on-secondary-container: 255 218 210;
-  --danger: 255 180 171;
-  --on-danger: 105 0 5;
-  --danger-container: 147 0 10;
-  --on-danger-container: 255 218 214;
-  --warning: 255 207 158;
-  --success: 134 226 168;
-  --inverse: 224 227 227;
-  --on-inverse: 45 49 49;
+  --surface: 7 10 15;
+  --surface-dim: 5 8 12;
+  --surface-bright: 24 33 46;
+  --surface-lowest: 13 20 28;
+  --surface-low: 16 24 34;
+  --surface-container: 20 30 42;
+  --surface-high: 26 37 50;
+  --surface-highest: 33 46 61;
+  --on-surface: 233 238 245;
+  --on-surface-variant: 147 161 181;
+  --surface-variant: 38 51 63;
+  --outline: 95 109 128;
+  --outline-variant: 25 34 46;
+  --primary: 45 212 191;
+  --on-primary: 4 33 31;
+  --primary-container: 15 118 110;
+  --on-primary-container: 204 251 241;
+  --secondary: 251 113 133;
+  --on-secondary: 51 5 12;
+  --secondary-container: 76 16 28;
+  --on-secondary-container: 255 228 230;
+  --danger: 251 113 133;
+  --on-danger: 51 5 12;
+  --danger-container: 76 16 28;
+  --on-danger-container: 255 228 230;
+  --warning: 245 180 81;
+  --success: 110 231 183;
+  --inverse: 233 238 245;
+  --on-inverse: 15 26 34;
+  --brand-2: 167 139 250;
 
-  --chart-apps: #38b2b7;
-  --chart-media: #f08c74;
-  --chart-system: #65b8bc;
-  --chart-dev: #d19a73;
-  --chart-archives: #9ba5a5;
-  --chart-documents: #a294e0;
-  --chart-caches: #d7ab79;
+  --chart-apps: #2dd4bf;
+  --chart-media: #fb7185;
+  --chart-system: #64b8bc;
+  --chart-dev: #f5b451;
+  --chart-archives: #7c8ca1;
+  --chart-documents: #8b9cf7;
+  --chart-caches: #a78bfa;
   --chart-other: #a9b2b2;
   --chart-unscanned: #2e3535;
   --chart-code: #81d4d8;
@@ -214,8 +219,33 @@ button {
 }
 
 @layer components {
+  /* The app canvas: paper with two very faint colour washes. */
+  .app-canvas {
+    background-color: rgb(var(--surface));
+    background-image:
+      radial-gradient(
+        900px 520px at 0% 0%,
+        rgb(var(--primary) / 0.07),
+        transparent 62%
+      ),
+      radial-gradient(
+        760px 460px at 100% 100%,
+        rgb(var(--brand-2) / 0.05),
+        transparent 58%
+      );
+    background-attachment: fixed;
+  }
+
+  .brand-mark {
+    background-image: linear-gradient(
+      135deg,
+      rgb(var(--primary)),
+      rgb(var(--brand-2))
+    );
+  }
+
   .card {
-    @apply bg-surface-lowest border border-outline-variant rounded-lg shadow-sm;
+    @apply bg-surface-lowest border border-outline-variant rounded-lg;
   }
 
   .card-pad {
@@ -223,7 +253,7 @@ button {
   }
 
   .section-title {
-    @apply font-headline text-title-lg text-on-surface;
+    @apply font-headline text-title-lg text-on-surface tracking-tight;
   }
 
   .meta-text {
@@ -235,31 +265,31 @@ button {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 px-4 h-10 rounded-[10px] font-label text-label-lg font-semibold transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-primary text-on-primary hover:bg-primary-container;
+    @apply inline-flex items-center justify-center gap-2 px-4 h-10 rounded-[10px] font-label text-label-lg font-semibold transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-primary text-on-primary hover:bg-primary-container;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-surface-lowest text-on-surface border border-outline-variant hover:bg-surface-low;
+    @apply inline-flex items-center justify-center gap-2 px-4 h-10 rounded-[10px] font-label text-label-lg font-semibold transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-surface-lowest text-on-surface border border-outline-variant hover:bg-surface-low;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-on-surface-variant hover:bg-surface-low hover:text-on-surface;
+    @apply inline-flex items-center justify-center gap-2 px-4 h-10 rounded-[10px] font-label text-label-lg font-semibold transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-on-surface-variant hover:bg-surface-low hover:text-on-surface;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-secondary text-on-secondary hover:bg-danger;
+    @apply inline-flex items-center justify-center gap-2 px-4 h-10 rounded-[10px] font-label text-label-lg font-semibold transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-danger text-on-danger hover:opacity-90;
   }
 
   .icon-button {
-    @apply inline-flex items-center justify-center w-9 h-9 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change cursor-pointer;
+    @apply inline-flex items-center justify-center w-9 h-9 rounded-[10px] text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change cursor-pointer;
   }
 
   .chip {
-    @apply inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full font-label text-label-md border border-outline-variant bg-surface-lowest text-on-surface transition-colors duration-state-change cursor-pointer;
+    @apply inline-flex items-center gap-1.5 px-3 h-7 rounded-full font-label text-label-md border border-outline-variant bg-surface-lowest text-on-surface transition-colors duration-state-change cursor-pointer;
   }
 
   .chip-active {
@@ -267,7 +297,7 @@ button {
   }
 
   .field {
-    @apply w-full bg-surface-lowest border border-outline-variant rounded-md px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none;
+    @apply w-full bg-surface-low border border-outline-variant rounded-[10px] px-3 h-9 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none;
   }
 }
 

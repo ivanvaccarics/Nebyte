@@ -56,10 +56,10 @@ export default {
       },
       borderRadius: {
         sm: "6px",
-        DEFAULT: "8px",
+        DEFAULT: "10px",
         md: "10px",
-        lg: "16px",
-        xl: "20px",
+        lg: "18px",
+        xl: "22px",
         full: "9999px",
       },
       spacing: {
@@ -89,8 +89,8 @@ export default {
           { lineHeight: "34px", letterSpacing: "-0.4px", fontWeight: "700" },
         ],
         "headline-md": [
-          "22px",
-          { lineHeight: "28px", letterSpacing: "-0.25px", fontWeight: "600" },
+          "24px",
+          { lineHeight: "30px", letterSpacing: "-0.5px", fontWeight: "700" },
         ],
         "title-lg": [
           "18px",

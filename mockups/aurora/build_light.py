@@ -13,6 +13,7 @@ from lightmap import AURORA_SCALE, LIGHT_MAP  # noqa: E402
 from screens import W, H, screen_overview  # noqa: E402
 from morescreens import (  # noqa: E402
     screen_map, screen_largest, screen_cleanup, screen_system, screen_firstrun,
+    screen_settings,
 )
 
 BUILDERS = [
@@ -22,6 +23,7 @@ BUILDERS = [
     ("04-cleanup", screen_cleanup, 4500),
     ("05-system", lambda d, f: screen_system(d, f, theme="light"), 6000),
     ("06-firstrun", screen_firstrun, 7500),
+    ("07-settings", screen_settings, 9000),
 ]
 
 

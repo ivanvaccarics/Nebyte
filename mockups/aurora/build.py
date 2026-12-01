@@ -10,7 +10,9 @@ sys.path.insert(0, HERE)
 from figclient import Client  # noqa: E402
 from figbase import Doc  # noqa: E402
 from screens import W, H, screen_overview  # noqa: E402
-from morescreens import screen_map, screen_largest, screen_cleanup, screen_system, screen_firstrun  # noqa: E402
+from morescreens import (  # noqa: E402
+    screen_map, screen_largest, screen_cleanup, screen_system, screen_firstrun, screen_settings,
+)
 
 BUILDERS = [
     ("01-overview", screen_overview, 0),
@@ -19,6 +21,7 @@ BUILDERS = [
     ("04-cleanup", screen_cleanup, 4500),
     ("05-system", screen_system, 6000),
     ("06-firstrun", screen_firstrun, 7500),
+    ("07-settings", screen_settings, 9000),
 ]
 
 

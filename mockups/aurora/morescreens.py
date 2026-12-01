@@ -432,8 +432,6 @@ def screen_firstrun(d, f):
            100, 184, size=13, weight=500, color=MUTED, width=620)
 
     d.button(f, 100, 224, 176, 46, "Scan MacBook HD", icon="◎")
-    d.rect(f, 292, 224, 176, 46, fill="none", stroke=BORDER2, r=12, name="ghost")
-    d.text(f, "Choose a folder", 330, 238, size=12.5, weight=500, color=TEXT)
 
     d.line(f, 100, 300, 1012, 300, color="#131C26", w=1)
     d.text(f, "WHAT HAPPENS NEXT", 100, 322, size=10, weight=700, color=FAINT, ls="8%", upper=True)
@@ -449,22 +447,24 @@ def screen_firstrun(d, f):
         d.text(f, title, x + 28, 410, size=14, weight=600, color=TEXT)
         d.text(f, body, x + 28, 436, size=10.5, weight=500, color=MUTED, width=236)
 
-    # drop zone
-    d.rect(f, 1028, 128, 384, 372, fill="#0A1219", stroke="#25403C", sw=1.5, r=20,
-           dashes=[8, 8], name="dropzone")
-    d.circle(f, 1220, 244, 60, fill="#0E1B1C", stroke="#1F4A45", sw=1, name="dz-icon")
-    d.text(f, "↓", 1207, 224, size=24, weight=500, color=MINT)
-    d.text(f, "Drop a folder here", 1108, 292, size=14, weight=600, color=TEXT, align="center", width=224)
-    d.text(f, "or press ⌘O to choose one", 1108, 316, size=10.5, weight=500, color=FAINT,
-           align="center", width=224)
+    # single-folder card
+    d.rect(f, 1028, 128, 384, 190, fill=CARD, stroke=BORDER, r=18, name="folder-card")
+    d.rect(f, 1052, 148, 40, 40, fill="#0F2020", stroke="#265A54", r=12, name="fc-icon")
+    d.text(f, "▤", 1063, 156, size=14, weight=500, color=MINT)
+    d.text(f, "Scan a single folder", 1104, 150, size=12.5, weight=600, color=TEXT)
+    d.text(f, "Point Nebyte at one folder — a project, Downloads, an external "
+             "archive — instead of a whole disk.",
+           1104, 170, size=10, weight=500, color=FAINT, width=284)
+    d.rect(f, 1052, 238, 336, 40, fill=CARD2, stroke=BORDER2, r=10, name="fc-button")
+    d.text(f, "Choose a folder", 1188, 250, size=11.5, weight=600, color=TEXT)
 
     # privacy card
-    d.rect(f, 1028, 520, 384, 200, fill=CARD, stroke=BORDER, r=18, name="privacy")
-    d.text(f, "Private by design", 1052, 540, size=13, weight=600, color=TEXT)
+    d.rect(f, 1028, 336, 384, 220, fill=CARD, stroke=BORDER, r=18, name="privacy")
+    d.text(f, "Private by design", 1052, 356, size=13, weight=600, color=TEXT)
     rows = ["No network calls, no telemetry", "No database: results live in memory",
             "Full Disk Access is optional", "Trash only, never a permanent delete"]
     for i, row in enumerate(rows):
-        yy = 576 + i * 32
+        yy = 392 + i * 34
         d.circle(f, 1058, yy + 7, 14, fill="#0F2020", stroke="#265A54", sw=1, name="p-icon")
         d.text(f, "✓", 1053, yy + 1, size=9, weight=700, color=MINT)
         d.text(f, row, 1080, yy, size=10.5, weight=500, color=MUTED)
@@ -490,3 +490,112 @@ def screen_firstrun(d, f):
         d.rect(f, 590, y + 12, 90, 22, fill="#0F2020" if on else CARD2,
                stroke="#265A54" if on else BORDER2, r=11, name="v-scan")
         d.text(f, "Scan", 620, y + 16, size=9, weight=600, color=MINT if on else MUTED)
+
+
+def screen_settings(d, f):
+    chrome(d, f, "settings", "Settings", "Nebyte", right_note="")
+
+    d.text(f, "Language, appearance and local data", 100, 108, size=12, weight=500, color=MUTED)
+    d.rect(f, 1120, 104, 292, 28, fill=CARD, stroke=BORDER, r=14, name="settings-badge")
+    d.circle(f, 1136, 118, 12, fill="none", stroke=MINT, sw=1, name="badge-dot")
+    d.text(f, "Works offline · No telemetry", 1148, 112, size=10, weight=500, color=MUTED)
+
+    def section(x, y, w, h, title, tint=MINT):
+        d.rect(f, x, y, w, h, fill=CARD, stroke=BORDER, r=18, name="settings-card")
+        d.rect(f, x + 24, y + 22, 36, 36, fill="#0F2020" if tint == MINT else "#241016",
+               stroke="#265A54" if tint == MINT else "#5A2530", r=12, name="settings-icon")
+        d.text(f, "◇", x + 34, y + 31, size=13, weight=500, color=tint)
+        d.text(f, title, x + 72, y + 24, size=14, weight=600, color=TEXT)
+
+    def control(x, y, w, label):
+        d.rect(f, x, y, w, 32, fill=INSET, stroke=BORDER, r=10, name="settings-select")
+        d.text(f, label, x + 14, y + 8, size=10.5, weight=500, color=TEXT)
+        d.text(f, "⌄", x + w - 24, y + 7, size=11, weight=500, color=FAINT)
+
+    # ---------------- appearance
+    section(100, 148, 760, 252, "Appearance")
+    rows = [
+        ("Language", "Applies immediately, including numbers and dates.", "System"),
+        ("Theme", "Follow the system or pick one.", "segmented"),
+        ("Units", "Labels follow the maths: 1 GB is 1,000,000,000 bytes.", "Automatic"),
+    ]
+    for i, (label, hint, value) in enumerate(rows):
+        y = 206 + i * 62
+        d.text(f, label, 124, y, size=11.5, weight=600, color=TEXT)
+        d.text(f, hint, 124, y + 17, size=9.5, weight=500, color=FAINT, width=460)
+        if value == "segmented":
+            d.rect(f, 640, y - 4, 196, 30, fill=INSET, stroke=BORDER, r=10, name="seg")
+            d.rect(f, 642, y - 2, 64, 26, fill=CARD2, stroke=BORDER2, r=8, name="seg-on")
+            d.text(f, "System", 654, y + 4, size=9.5, weight=600, color=MINT)
+            d.text(f, "Light", 722, y + 4, size=9.5, weight=500, color=FAINT)
+            d.text(f, "Dark", 774, y + 4, size=9.5, weight=500, color=FAINT)
+        else:
+            control(660, y - 4, 176, value)
+        if i < 2:
+            d.line(f, 124, y + 44, 836, y + 44, color="#131C26", w=1)
+
+    # ---------------- privacy
+    section(100, 416, 760, 330, "Privacy")
+    d.text(f, "Nebyte scans without administrator rights. Full Disk Access only widens the folders macOS lets it read.",
+           172, 464, size=9, weight=500, color=FAINT, width=560)
+
+    d.text(f, "Exclusions", 124, 494, size=11.5, weight=600, color=TEXT)
+    d.text(f, "These folders are skipped by every scan.", 124, 511, size=9.5, weight=500, color=FAINT)
+    d.rect(f, 668, 488, 168, 32, fill=CARD2, stroke=BORDER2, r=10, name="add-folder")
+    d.text(f, "Add folder", 700, 497, size=10.5, weight=600, color=TEXT)
+    d.rect(f, 124, 532, 712, 38, fill="none", stroke=BORDER2, sw=1, r=10,
+           dashes=[6, 6], name="empty-exclusions")
+    d.text(f, "No exclusions yet", 140, 544, size=10, weight=500, color=FAINT)
+
+    d.rect(f, 124, 584, 712, 54, fill="#0F1A22", stroke=BORDER, r=12, name="toggle-row")
+    d.text(f, "Redact paths in the log", 140, 596, size=11, weight=600, color=TEXT)
+    d.text(f, "Replaces file paths with an irreversible hash.", 140, 612, size=9, weight=500, color=FAINT)
+    d.rect(f, 780, 598, 44, 22, fill=MINT, r=11, name="toggle")
+    d.circle(f, 812, 609, 16, fill="#04211F", name="toggle-knob")
+
+    d.rect(f, 124, 652, 712, 54, fill="#0F1A22", stroke=BORDER, r=12, name="fda-row")
+    d.circle(f, 142, 679, 8, fill=MINT, name="fda-dot")
+    d.text(f, "Full Disk Access", 158, 666, size=11, weight=600, color=TEXT)
+    d.text(f, "Granted", 158, 682, size=9, weight=500, color=FAINT)
+    d.rect(f, 640, 664, 180, 32, fill=CARD2, stroke=BORDER2, r=10, name="fda-button")
+    d.text(f, "Open System Settings", 660, 673, size=10, weight=600, color=TEXT)
+
+    # ---------------- operation log
+    section(100, 762, 760, 122, "Operation log")
+    d.rect(f, 724, 776, 112, 30, fill=CARD2, stroke=BORDER2, r=10, name="clear-log")
+    d.text(f, "Clear log", 752, 785, size=10, weight=600, color=MUTED)
+    cols = [("TIME", 124), ("ACTION", 230), ("PATH", 344), ("SIZE", 612), ("RESULT", 700)]
+    d.rect(f, 124, 816, 712, 24, fill="#0F1A22", r=8, name="log-head")
+    for label, x in cols:
+        d.text(f, label, x, 822, size=8, weight=700, color=FAINT, ls="8%", upper=True)
+    d.text(f, "22:41", 124, 852, size=9.5, weight=500, color=MUTED, family="Menlo")
+    d.text(f, "Trash", 230, 852, size=9.5, weight=500, color=TEXT)
+    d.text(f, "~/Library/Caches/Homebrew", 344, 852, size=9.5, weight=500, color=FAINT, family="Menlo")
+    d.text(f, "19.4 GB", 612, 852, size=9.5, weight=500, color=TEXT, family="Menlo")
+    d.text(f, "moved", 700, 852, size=9.5, weight=500, color=MINT)
+
+    # ---------------- about
+    section(884, 148, 528, 252, "About")
+    about = [("Nebyte", "Version 0.1.0"), ("Scan permissions", "MacBook Pro · macOS")]
+    for i, (k, v) in enumerate(about):
+        y = 216 + i * 34
+        d.text(f, k, 908, y, size=10, weight=500, color=MUTED)
+        d.text(f, v, 1180, y, size=10, weight=500, color=TEXT, align="right", width=208, family="Menlo")
+        d.line(f, 908, y + 22, 1388, y + 22, color="#131C26", w=1)
+    d.text(f, "Fonts and icons", 908, 300, size=10.5, weight=600, color=TEXT)
+    d.text(f, "Plus Jakarta Sans, Instrument Sans and Source Code Pro are licensed under the SIL Open Font License. "
+             "Material Symbols is Apache 2.0.",
+           908, 318, size=9, weight=500, color=FAINT, width=470)
+    for i, label in enumerate(["Works offline", "No telemetry", "Trash only"]):
+        x = 908 + i * 128
+        d.rect(f, x, 360, 118, 24, fill=CARD2, stroke=BORDER, r=12, name="about-chip")
+        d.text(f, "✓", x + 10, 366, size=9, weight=700, color=MINT)
+        d.text(f, label, x + 24, 366, size=8.5, weight=500, color=MUTED)
+
+    # ---------------- local data
+    section(884, 416, 528, 190, "Local data", tint=CORAL)
+    d.text(f, "Clear local data", 908, 486, size=11.5, weight=600, color=TEXT)
+    d.text(f, "Deletes settings and the operation log. Scan results only live in memory.",
+           908, 504, size=9.5, weight=500, color=FAINT, width=460)
+    d.rect(f, 908, 540, 168, 36, fill="none", stroke="#5A2530", r=10, name="danger-button")
+    d.text(f, "Clear local data", 928, 551, size=10.5, weight=600, color=CORAL)

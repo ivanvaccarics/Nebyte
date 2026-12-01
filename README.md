@@ -1,9 +1,15 @@
 # Nebyte
 
+<img src="screenshots/icon.png" width="96" alt="Nebyte icon" align="right">
+
 Nebyte is a desktop app that scans storage volumes, shows what takes up space
 in interactive charts, and helps you reclaim it safely by moving items to the
-Trash. The implementation follows the technical requirements document in `docs/`
-and the three HTML mockups, with macOS as the first target.
+Trash. macOS is the first target; Windows and Linux bundles build from the same
+code.
+
+The interface uses **Aurora**, a light-first design system with a dark parity
+theme: warm paper surfaces, one deep-teal accent, hairline cards and tabular
+numbers. [Design notes and mockups](mockups/aurora).
 
 > The screenshots below come from the mocked IPC layer that runs the UI in a
 > browser. The shipping app reads real file metadata through Rust; the fixture
@@ -15,6 +21,19 @@ and the three HTML mockups, with macOS as the first target.
 | --- | --- |
 | ![Map](screenshots/map.png) | ![Cleanup](screenshots/cleanup.png) |
 
+## Download
+
+Prebuilt bundles are produced by [the release workflow](.github/workflows/release.yml)
+and attached to a GitHub Release on every `v*` tag:
+
+- **macOS** — universal `.dmg` (Intel and Apple Silicon)
+- **Windows** — `.msi` and NSIS `.exe`
+- **Linux** — `.deb`, `.rpm` and self-contained `.AppImage`
+
+Builds are unsigned until the Apple and Windows signing secrets are configured,
+so macOS asks for a right-click ▸ Open the first time and Windows shows the
+SmartScreen prompt.
+
 ## Status
 
 | Milestone | State |
@@ -25,6 +44,7 @@ and the three HTML mockups, with macOS as the first target.
 | M3 visualization | Done: Canvas sunburst and treemap, breadcrumbs, side list, accessibility equivalent, legend |
 | M4 cleanup | Done: Trash only, safety re-checks, protected paths, review view, rules and local log |
 | M5 release | Mostly done: settings, Italian/English, dark theme, app bundle. Signing, notarization and dependency-license CI are pending |
+| M6 design refresh | Done: Aurora palette and tokens, new rail and top bar, rebuilt overview, map, largest, cleanup, settings and first run, new app icon |
 
 ## Stack
 
@@ -94,6 +114,17 @@ npm run dev
 # open http://localhost:1420/?mock=1
 # states: ?mock=1&mockState=firstRun, ?mock=1&mockFda=0
 ```
+
+## Design
+
+- **Tokens** live in `apps/desktop/src/index.css` (`:root` for light, `.dark`
+  for the parity theme) and feed the Tailwind theme; components never hardcode
+  a colour.
+- **Mockups** for the current UI, in dark and light, are in `mockups/aurora`
+  with the FigCraft build scripts that render them.
+- **App icon**: source at `apps/desktop/src-tauri/icons/icon-source.png`,
+  designed in FigCraft (`mockups/aurora/icon.py`). Regenerate the platform set
+  with `cd apps/desktop && npx tauri icon src-tauri/icons/icon-source.png`.
 
 ## Tests
 

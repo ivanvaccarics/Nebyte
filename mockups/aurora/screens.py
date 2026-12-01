@@ -69,8 +69,12 @@ def chrome(d, f, active="disks", title="Disk overview", context="MacBook Air · 
         d.text(f, label, 4, y + 30, size=8.5, weight=600, color=col if on else FAINT,
                ls="2%", align="center", width=64)
     # settings at the bottom
-    d.rect(f, 14, 808, 44, 44, fill="#101B22", stroke="#1D3A3A", r=12, name="nav-settings")
-    icon_settings(d, f, 26, 816, MUTED)
+    settings_on = active == "settings"
+    d.rect(f, 14, 808, 44, 44,
+           fill="#101B22" if settings_on else "none",
+           stroke="#1D3A3A" if settings_on else "none",
+           r=12, name="nav-settings")
+    icon_settings(d, f, 26, 816, MINT if settings_on else MUTED)
 
     # header
     d.text(f, title, 100, 28, size=24, weight=700, color=TEXT, ls="-1%")

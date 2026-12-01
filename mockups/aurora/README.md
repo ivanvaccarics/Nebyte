@@ -10,8 +10,10 @@ channel. Each frame is 1440×900 at 2x (2880×1800 PNG).
 | `03-largest.png` | Largest items | Impact chart, filter chips, restyled table, floating selection bar |
 | `04-cleanup.png` | Safe cleanup review | Grouped rules with risk badges, sticky summary, "never proposed" card |
 | `05-system.png` | Design system | Tokens, type ramp, components, radius/spacing, motion |
-| `06-firstrun.png` | First run | Value proposition, drop zone, three steps, privacy card, volume list |
+| `06-firstrun.png` | First run | Value proposition, single-folder card, three steps, privacy card, volume list |
+| `07-settings.png` | Settings | Section cards, segmented theme, toggle, exclusions, log, about, local data |
 | `00-compare.png` | Dark vs light | The same overview side by side |
+| `icon-source.png` | App icon | 1024×1024 source built by `icon.py` (also in `src-tauri/icons`) |
 | `light/*.png` | All six screens | The light variant, pixel-aligned with the dark build |
 
 ## Direction
@@ -127,4 +129,6 @@ PORT=7982 python3 mockups/aurora/build.py
 ```
 
 `figbase.py` is the drawing DSL (frames, rects, arcs, gradients, text, shadows),
-`screens.py` and `morescreens.py` hold the six screens, `build.py` renders them.
+`screens.py` and `morescreens.py` hold the seven screens, `build.py` renders
+them, and `icon.py` builds the app icon with the same DSL. Every screen is
+rendered twice: the default build for dark, `build_light.py` for light.

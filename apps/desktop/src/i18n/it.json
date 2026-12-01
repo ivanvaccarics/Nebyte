@@ -553,7 +553,9 @@
     "step2Desc": "Ingrandisci la mappa o ordina i file più grandi.",
     "step3": "Recupera",
     "step3Desc": "Controlla ogni percorso prima di spostarlo nel cestino.",
-    "firstRunLanguage": "English"
+    "firstRunLanguage": "English",
+    "folderTitle": "Analizza una singola cartella",
+    "folderHint": "Indica una cartella — un progetto, Downloads, un archivio esterno — invece di un intero disco."
   },
   "scanError": {
     "permissionDenied": "Permesso negato",

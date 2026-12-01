@@ -553,7 +553,9 @@
     "step2Desc": "Zoom the map or rank the largest files.",
     "step3": "Reclaim",
     "step3Desc": "Review every path before moving it to the Trash.",
-    "firstRunLanguage": "Italiano"
+    "firstRunLanguage": "Italiano",
+    "folderTitle": "Scan a single folder",
+    "folderHint": "Point Nebyte at one folder — a project, Downloads, an external archive — instead of a whole disk."
   },
   "scanError": {
     "permissionDenied": "Permission denied",

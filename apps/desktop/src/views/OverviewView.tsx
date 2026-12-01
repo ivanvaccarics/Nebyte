@@ -123,14 +123,6 @@ export function OverviewView() {
                   <Icon name="radar" className="text-[17px]" />
                   {t("onboarding.start")}
                 </button>
-                <button
-                  type="button"
-                  className="btn-secondary h-11 px-5"
-                  onClick={chooseFolder}
-                >
-                  <Icon name="folder_open" className="text-[17px]" />
-                  {t("onboarding.choose")}
-                </button>
               </div>
 
               <ul className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
@@ -170,18 +162,29 @@ export function OverviewView() {
             </div>
 
             <div className="xl:col-span-4 flex flex-col gap-gutter-lg">
-              <button
-                type="button"
-                onClick={chooseFolder}
-                className="card flex flex-col items-center justify-center gap-3 border-dashed p-8 text-center transition-colors hover:border-primary/50 hover:bg-surface-low"
-              >
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-primary/[0.08] text-primary">
-                  <Icon name="arrow_downward" className="text-[24px]" />
-                </span>
-                <span className="font-label text-[13px] font-semibold text-on-surface">
+              <div className="card flex flex-col gap-3 p-6">
+                <div className="flex items-start gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/[0.08] text-primary">
+                    <Icon name="folder_open" className="text-[19px]" />
+                  </span>
+                  <div>
+                    <p className="font-label text-[12.5px] font-semibold text-on-surface">
+                      {t("onboarding.folderTitle")}
+                    </p>
+                    <p className="font-body text-[10.5px] leading-relaxed text-on-surface-variant">
+                      {t("onboarding.folderHint")}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn-secondary w-full"
+                  onClick={chooseFolder}
+                >
+                  <Icon name="folder_open" className="text-[16px]" />
                   {t("onboarding.choose")}
-                </span>
-              </button>
+                </button>
+              </div>
 
               <div className="card p-6 flex flex-col gap-3">
                 <p className="font-label text-[9.5px] font-bold uppercase tracking-[0.14em] text-on-surface-variant/70">

@@ -78,7 +78,7 @@ fn fnv1a(value: &str) -> String {
     format!("{hash:016x}")
 }
 
-fn is_virtual_mount(mount: &Path, file_system: &str) -> bool {
+fn is_virtual_mount(_mount: &Path, file_system: &str) -> bool {
     let fs = file_system.to_ascii_lowercase();
     if VIRTUAL_FS.contains(&fs.as_str()) {
         return true;
@@ -87,10 +87,10 @@ fn is_virtual_mount(mount: &Path, file_system: &str) -> bool {
     {
         // APFS exposes internal system volumes under /System/Volumes; they
         // belong to the boot volume group and would duplicate the main card.
-        if mount.starts_with("/System/Volumes") {
+        if _mount.starts_with("/System/Volumes") {
             return true;
         }
-        if mount.starts_with("/private/var/vm") {
+        if _mount.starts_with("/private/var/vm") {
             return true;
         }
     }

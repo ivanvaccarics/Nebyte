@@ -1,4 +1,5 @@
 use std::path::Path;
+#[cfg(target_os = "macos")]
 use std::process::Command;
 
 use crate::PlatformError;
@@ -51,6 +52,7 @@ pub fn computer_name() -> String {
     "Computer".to_string()
 }
 
+#[cfg(target_os = "macos")]
 fn model_family(model: &str) -> String {
     let lower = model.to_ascii_lowercase();
     if lower.starts_with("macbookpro") {

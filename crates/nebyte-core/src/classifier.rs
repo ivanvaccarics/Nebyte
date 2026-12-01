@@ -284,7 +284,9 @@ fn expand_path(raw: &str, home: &Path) -> Option<PathBuf> {
         value = out;
     }
     let path = PathBuf::from(value);
-    if path.is_absolute() {
+    // Windows reports POSIX-style paths such as /Users/x as rooted but
+    // not absolute; rules must still expand on every platform.
+    if path.is_absolute() || path.has_root() {
         Some(path)
     } else {
         None
